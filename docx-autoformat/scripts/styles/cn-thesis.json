@@ -1,0 +1,135 @@
+{
+  "_meta": {
+    "name": "cn-thesis",
+    "label": "中文学位论文 / 毕业设计",
+    "use_for": "本科毕业论文、硕博学位论文、课程设计报告",
+    "note": "常见通行版式。各校规范差异很大（尤其字号、章标题写法、页眉内容），务必先问用户学校模板，再用 --set 或覆盖文件调整。"
+  },
+
+  "page": {
+    "margin_top_cm": 2.5,
+    "margin_bottom_cm": 2.5,
+    "margin_left_cm": 3.0,
+    "margin_right_cm": 2.0,
+    "header_distance_cm": 1.5,
+    "footer_distance_cm": 1.75
+  },
+
+  "fonts": { "cjk": "宋体", "latin": "Times New Roman" },
+
+  "body": {
+    "size_pt": 12,
+    "line_spacing": 20,
+    "line_spacing_rule": "exact",
+    "first_line_indent_chars": 2,
+    "align": "both"
+  },
+
+  "heading": {
+    "max_level": 4,
+    "default": {
+      "cjk_font": "黑体",
+      "align": "left",
+      "bold": false,
+      "line_spacing": 20,
+      "line_spacing_rule": "exact",
+      "first_line_indent_chars": 0,
+      "keep_with_next": true
+    },
+    "levels": [
+      {
+        "size_pt": 16,
+        "align": "center",
+        "page_break_before": true,
+        "space_before_lines": 0,
+        "space_after_lines": 1
+      },
+      { "size_pt": 14, "space_before_lines": 0.5, "space_after_lines": 0.5 },
+      { "size_pt": 12, "space_before_lines": 0.5, "space_after_lines": 0.5 },
+      { "size_pt": 12, "space_before_lines": 0, "space_after_lines": 0 }
+    ],
+    "numbering": {
+      "enabled": true,
+      "levels": [
+        { "fmt": "decimal", "text": "第%1章", "suff": "space" },
+        { "fmt": "decimal", "text": "%1.%2", "suff": "space" },
+        { "fmt": "decimal", "text": "%1.%2.%3", "suff": "space" },
+        { "fmt": "decimal", "text": "%1.%2.%3.%4", "suff": "space" }
+      ]
+    }
+  },
+
+  "toc": {
+    "enabled": true,
+    "title": "目  录",
+    "levels": 3,
+    "title_style": { "size_pt": 16, "bold": true, "align": "center", "cjk_font": "黑体", "space_after_pt": 18 },
+    "entry_style": { "size_pt": 12, "line_spacing": 1.5 },
+    "entry_levels": [ { "bold": true }, {}, {} ]
+  },
+
+  "list": {
+    "size_pt": 12,
+    "line_spacing": 20,
+    "line_spacing_rule": "exact",
+    "first_line_indent_chars": 2,
+    "levels": [
+      { "fmt": "decimal", "text": "（%1）", "suff": "nothing" },
+      { "fmt": "decimal", "text": "%2）", "suff": "nothing" },
+      { "fmt": "decimalEnclosedCircle", "text": "%3", "suff": "nothing" }
+    ]
+  },
+
+  "table": {
+    "border": "three_line",
+    "border_sz": 4,
+    "repeat_header": true,
+    "cant_split": true,
+    "text": { "size_pt": 10.5, "line_spacing": 1.0 },
+    "header": { "bold": true },
+    "caption": {
+      "position": "above",
+      "prefix": "表",
+      "scope": "chapter",
+      "chapter_field": "literal",
+      "size_pt": 10.5,
+      "bold": false,
+      "cjk_font": "黑体"
+    }
+  },
+
+  "figure": {
+    "caption": {
+      "position": "below",
+      "prefix": "图",
+      "scope": "chapter",
+      "chapter_field": "literal",
+      "size_pt": 10.5,
+      "bold": false,
+      "cjk_font": "黑体"
+    }
+  },
+
+  "cover": {
+    "enabled": true,
+    "title": { "size_pt": 22, "bold": true, "cjk_font": "黑体" },
+    "subtitle": { "size_pt": 16 },
+    "meta": { "size_pt": 14 }
+  },
+
+  "header": {
+    "enabled": true,
+    "align": "center",
+    "size_pt": 9,
+    "styleref_level": 1,
+    "bottom_border": true
+  },
+
+  "page_number": {
+    "enabled": true,
+    "font": "Times New Roman",
+    "size_pt": 10.5,
+    "align": "center",
+    "front_matter_format": "upperRoman"
+  }
+}

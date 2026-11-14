@@ -1,0 +1,3 @@
+{"senders":[{"senderID":"u1","wxid":"wxid_tree_001","displayName":"小树","avatar":"https://example.com/avatar-tree.png"}]}
+{"time":"2026-04-01 10:00:00","senderID":"u1","type":"text","content":"模型树训练今天继续推进，重点是把阅读、行动和复盘连成闭环。","senderAvatarKey":"u1"}
+{"timestamp":1775012400,"sender":{"id":"u2","name":"阿澈","avatarUrl":"https://example.com/avatar-ache.png"},"message":"我理解这个方法的关键，是先抽象出因果结构，再回到具体案例验证。","messageType":"文本消息"}

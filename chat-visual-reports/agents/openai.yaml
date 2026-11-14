@@ -1,0 +1,4 @@
+version: 1
+display_name: "群聊视觉报告"
+short_description: "把上传的群聊 Excel/JSON/JSONL 消息预清洗后，生成日报、周报、月报、SBTI 成员画像、Top10、关键词、金句和可下载 PNG。"
+default_prompt: "使用 $chat-visual-reports，先预清洗我上传的群聊 Excel/JSON/JSONL，再按我指定的周期生成社群报告或 SBTI 成员画像，包含 Top10、关键词、金句、头像和可下载 PNG。"

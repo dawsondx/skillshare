@@ -1,0 +1,14 @@
+# 必需 —— 只有这一个
+python-docx>=1.0.0
+
+# 推荐 —— 只有 Mermaid 内置绘图需要它。
+# 图片尺寸探测已有纯 Python 实现（engine/imagesize.py），不装不影响排版。
+Pillow>=9.0.0
+
+# 以下不是 pip 包，全部可选，都有降级路径：
+#   LibreOffice   转 PDF 核对版面        apt install libreoffice
+#   poppler-utils pdftoppm/pdftotext     apt install poppler-utils
+#   graphviz      Mermaid 效果更好       apt install graphviz
+#   mermaid-cli   Mermaid 全语法(300MB)  npm i -g @mermaid-js/mermaid-cli
+#
+# 一键装：bash setup.sh        逐项检查：python3 scripts/doctor.py

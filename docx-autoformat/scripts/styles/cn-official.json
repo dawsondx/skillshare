@@ -1,0 +1,83 @@
+{
+  "_meta": {
+    "name": "cn-official",
+    "label": "中文公文 / 技术文档",
+    "use_for": "标书、技术方案、验收报告、工作总结、项目汇报",
+    "note": "与原 md-to-docx-cn 的默认排版逐项等价，作为回归基准。所有数值在这里写全而不依赖 base.json，改基准时不会被动跟着变。"
+  },
+
+  "page": {
+    "margin_top_cm": 2.5,
+    "margin_bottom_cm": 2.0,
+    "margin_left_cm": 2.0,
+    "margin_right_cm": 2.0
+  },
+
+  "fonts": { "cjk": "宋体", "latin": "Times New Roman" },
+
+  "body": {
+    "size_pt": 12,
+    "line_spacing": 1.5,
+    "first_line_indent_chars": 2,
+    "align": "both"
+  },
+
+  "heading": {
+    "max_level": 5,
+    "default": {
+      "size_pt": 16,
+      "bold": true,
+      "align": "center",
+      "line_spacing": 1.5,
+      "space_before_lines": 1,
+      "space_after_lines": 1,
+      "first_line_indent_chars": 0,
+      "keep_with_next": true
+    },
+    "levels": [ { "page_break_before": true } ],
+    "numbering": {
+      "enabled": true,
+      "levels": [
+        { "fmt": "decimal", "text": "%1", "suff": "space" },
+        { "fmt": "decimal", "text": "%1.%2", "suff": "nothing" },
+        { "fmt": "decimal", "text": "%1.%2.%3", "suff": "nothing" },
+        { "fmt": "decimal", "text": "%1.%2.%3.%4", "suff": "nothing" },
+        { "fmt": "decimal", "text": "%1.%2.%3.%4.%5", "suff": "nothing" }
+      ]
+    }
+  },
+
+  "toc": {
+    "enabled": true,
+    "title": "目  录",
+    "levels": 3,
+    "title_style": { "size_pt": 16, "bold": true, "align": "center", "space_after_pt": 12 },
+    "entry_style": { "size_pt": 12, "line_spacing": 1.5 }
+  },
+
+  "list": {
+    "size_pt": 12,
+    "line_spacing": 1.5,
+    "first_line_indent_chars": 2,
+    "levels": [
+      { "fmt": "decimal", "text": "（%1）", "suff": "nothing" },
+      { "fmt": "decimal", "text": "%2）", "suff": "nothing" },
+      { "fmt": "decimalEnclosedCircle", "text": "%3", "suff": "nothing" }
+    ]
+  },
+
+  "table": {
+    "border": "grid",
+    "caption": { "position": "above", "prefix": "表", "scope": "chapter", "bold": false, "size_pt": 10.5 },
+    "text": { "size_pt": 10.5 },
+    "header": { "bold": true }
+  },
+
+  "figure": {
+    "caption": { "position": "below", "prefix": "图", "scope": "chapter", "bold": true, "size_pt": 10.5 }
+  },
+
+  "page_number": { "enabled": true, "font": "Times New Roman", "size_pt": 10.5, "align": "center" },
+
+  "header": { "enabled": false }
+}

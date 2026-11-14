@@ -1,0 +1,297 @@
+[
+ {
+  "index": 0,
+  "kind": "table",
+  "name": "研究范围与方法关键数据"
+ },
+ {
+  "index": 1,
+  "kind": "figure",
+  "name": "研究范围与方法示意"
+ },
+ {
+  "index": 2,
+  "kind": "figure",
+  "name": "技术成熟度曲线示意"
+ },
+ {
+  "index": 3,
+  "kind": "table",
+  "name": "产业链中游关键数据"
+ },
+ {
+  "index": 4,
+  "kind": "figure",
+  "name": "出货量结构示意"
+ },
+ {
+  "index": 5,
+  "kind": "table",
+  "name": "价格带分布关键数据"
+ },
+ {
+  "index": 6,
+  "kind": "table",
+  "name": "研究范围与方法关键数据"
+ },
+ {
+  "index": 7,
+  "kind": "figure",
+  "name": "研究范围与方法示意"
+ },
+ {
+  "index": 8,
+  "kind": "figure",
+  "name": "分层方案与端到端方案之争示意"
+ },
+ {
+  "index": 9,
+  "kind": "table",
+  "name": "深度与点云关键数据"
+ },
+ {
+  "index": 10,
+  "kind": "figure",
+  "name": "触觉与力感知示意"
+ },
+ {
+  "index": 11,
+  "kind": "table",
+  "name": "全身控制关键数据"
+ },
+ {
+  "index": 12,
+  "kind": "figure",
+  "name": "仿真环境选型示意"
+ },
+ {
+  "index": 13,
+  "kind": "table",
+  "name": "评测基准与指标关键数据"
+ },
+ {
+  "index": 14,
+  "kind": "figure",
+  "name": "分层方案与端到端方案之争示意"
+ },
+ {
+  "index": 15,
+  "kind": "table",
+  "name": "行星减速器关键数据"
+ },
+ {
+  "index": 16,
+  "kind": "figure",
+  "name": "力矩电机示意"
+ },
+ {
+  "index": 17,
+  "kind": "figure",
+  "name": "六维力传感器示意"
+ },
+ {
+  "index": 18,
+  "kind": "table",
+  "name": "灵巧手方案对比关键数据"
+ },
+ {
+  "index": 19,
+  "kind": "table",
+  "name": "热管理关键数据"
+ },
+ {
+  "index": 20,
+  "kind": "figure",
+  "name": "热管理示意"
+ },
+ {
+  "index": 21,
+  "kind": "table",
+  "name": "行星减速器关键数据"
+ },
+ {
+  "index": 22,
+  "kind": "figure",
+  "name": "场景筛选框架示意"
+ },
+ {
+  "index": 23,
+  "kind": "figure",
+  "name": "外观质量检测示意"
+ },
+ {
+  "index": 24,
+  "kind": "table",
+  "name": "在线复检关键数据"
+ },
+ {
+  "index": 25,
+  "kind": "figure",
+  "name": "软包装抓取难题示意"
+ },
+ {
+  "index": 26,
+  "kind": "table",
+  "name": "餐饮与配送关键数据"
+ },
+ {
+  "index": 27,
+  "kind": "figure",
+  "name": "科研与教育示意"
+ },
+ {
+  "index": 28,
+  "kind": "table",
+  "name": "本章小结关键数据"
+ },
+ {
+  "index": 29,
+  "kind": "figure",
+  "name": "通用模型厂商示意"
+ },
+ {
+  "index": 30,
+  "kind": "table",
+  "name": "本体制造商关键数据"
+ },
+ {
+  "index": 31,
+  "kind": "figure",
+  "name": "场景集成商示意"
+ },
+ {
+  "index": 32,
+  "kind": "table",
+  "name": "国内头部对比关键数据"
+ },
+ {
+  "index": 33,
+  "kind": "figure",
+  "name": "国内头部对比示意"
+ },
+ {
+  "index": 34,
+  "kind": "table",
+  "name": "开源生态关键数据"
+ },
+ {
+  "index": 35,
+  "kind": "figure",
+  "name": "并购与整合示意"
+ },
+ {
+  "index": 36,
+  "kind": "table",
+  "name": "整机销售关键数据"
+ },
+ {
+  "index": 37,
+  "kind": "figure",
+  "name": "按任务计费示意"
+ },
+ {
+  "index": 38,
+  "kind": "table",
+  "name": "备件与运维关键数据"
+ },
+ {
+  "index": 39,
+  "kind": "figure",
+  "name": "备件与运维示意"
+ },
+ {
+  "index": 40,
+  "kind": "figure",
+  "name": "单台成本拆解示意"
+ },
+ {
+  "index": 41,
+  "kind": "table",
+  "name": "规模效应临界点关键数据"
+ },
+ {
+  "index": 42,
+  "kind": "figure",
+  "name": "本章小结示意"
+ },
+ {
+  "index": 43,
+  "kind": "table",
+  "name": "整机销售关键数据"
+ },
+ {
+  "index": 44,
+  "kind": "table",
+  "name": "成本下探慢于预期关键数据"
+ },
+ {
+  "index": 45,
+  "kind": "figure",
+  "name": "成本下探慢于预期示意"
+ },
+ {
+  "index": 46,
+  "kind": "figure",
+  "name": "上游供应链集中度示意"
+ },
+ {
+  "index": 47,
+  "kind": "table",
+  "name": "数据合规边界关键数据"
+ },
+ {
+  "index": 48,
+  "kind": "figure",
+  "name": "人机共处责任认定示意"
+ },
+ {
+  "index": 49,
+  "kind": "table",
+  "name": "技术路线切换关键数据"
+ },
+ {
+  "index": 50,
+  "kind": "figure",
+  "name": "泛化能力不及预期示意"
+ },
+ {
+  "index": 51,
+  "kind": "table",
+  "name": "2026 年关键变量关键数据"
+ },
+ {
+  "index": 52,
+  "kind": "figure",
+  "name": "技术收敛方向示意"
+ },
+ {
+  "index": 53,
+  "kind": "table",
+  "name": "场景渗透顺序关键数据"
+ },
+ {
+  "index": 54,
+  "kind": "figure",
+  "name": "产业链价值转移示意"
+ },
+ {
+  "index": 55,
+  "kind": "figure",
+  "name": "投资建议：中游示意"
+ },
+ {
+  "index": 56,
+  "kind": "table",
+  "name": "投资建议：下游关键数据"
+ },
+ {
+  "index": 57,
+  "kind": "table",
+  "name": "2026 年关键变量关键数据"
+ },
+ {
+  "index": 58,
+  "kind": "figure",
+  "name": "2026 年关键变量示意"
+ }
+]

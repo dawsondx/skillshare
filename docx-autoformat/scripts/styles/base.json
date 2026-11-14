@@ -1,0 +1,326 @@
+{
+  "_meta": {
+    "name": "base",
+    "note": "Neutral defaults. Every style pack is a diff against this file. Lists REPLACE on merge; objects merge key by key."
+  },
+  "page": {
+    "width_cm": 21.0,
+    "height_cm": 29.7,
+    "margin_top_cm": 2.5,
+    "margin_bottom_cm": 2.0,
+    "margin_left_cm": 2.0,
+    "margin_right_cm": 2.0,
+    "header_distance_cm": 1.5,
+    "footer_distance_cm": 1.75,
+    "drop_manual_breaks": true
+  },
+  "fonts": {
+    "cjk": "宋体",
+    "latin": "Times New Roman"
+  },
+  "typography": {
+    "auto_space_latin": true,
+    "auto_space_numbers": true,
+    "snap_to_grid": false
+  },
+  "punctuation": {
+    "enabled": true,
+    "quotes": true,
+    "ellipsis": true,
+    "dashes": true,
+    "fullwidth": false,
+    "protect_code": true,
+    "brackets": false
+  },
+  "whitespace": {
+    "enabled": true,
+    "collapse_runs": true,
+    "trim_edges": true,
+    "ideographic_space": true,
+    "around_cjk_punct": true,
+    "cjk_latin_gap": false,
+    "keep_space_run_from": 4
+  },
+  "body": {
+    "size_pt": 12,
+    "line_spacing": 1.5,
+    "line_spacing_rule": "multiple",
+    "first_line_indent_chars": 2,
+    "align": "both",
+    "space_before_pt": 0,
+    "space_after_pt": 0
+  },
+  "heading": {
+    "max_level": 5,
+    "default": {
+      "size_pt": 16,
+      "bold": true,
+      "align": "center",
+      "line_spacing": 1.5,
+      "space_before_lines": 1,
+      "space_after_lines": 1,
+      "first_line_indent_chars": 0,
+      "keep_with_next": true,
+      "page_break_before": false,
+      "color": "000000"
+    },
+    "levels": [
+      {
+        "page_break_before": true
+      }
+    ],
+    "numbering": {
+      "enabled": true,
+      "levels": [
+        {
+          "fmt": "decimal",
+          "text": "%1",
+          "suff": "space"
+        },
+        {
+          "fmt": "decimal",
+          "text": "%1.%2",
+          "suff": "nothing"
+        },
+        {
+          "fmt": "decimal",
+          "text": "%1.%2.%3",
+          "suff": "nothing"
+        },
+        {
+          "fmt": "decimal",
+          "text": "%1.%2.%3.%4",
+          "suff": "nothing"
+        },
+        {
+          "fmt": "decimal",
+          "text": "%1.%2.%3.%4.%5",
+          "suff": "nothing"
+        }
+      ]
+    },
+    "no_trailing_punctuation": false,
+    "auto_promote": true
+  },
+  "toc": {
+    "enabled": true,
+    "title": "目  录",
+    "levels": 3,
+    "leader": "dot",
+    "title_style": {
+      "size_pt": 16,
+      "bold": true,
+      "align": "center",
+      "space_after_pt": 12,
+      "line_spacing": 1.5
+    },
+    "entry_style": {
+      "size_pt": 12,
+      "bold": false,
+      "line_spacing": 1.5,
+      "align": "left"
+    },
+    "entry_levels": []
+  },
+  "list": {
+    "size_pt": 12,
+    "line_spacing": 1.5,
+    "first_line_indent_chars": 2,
+    "align": "both",
+    "levels": [
+      {
+        "fmt": "decimal",
+        "text": "（%1）",
+        "suff": "nothing"
+      },
+      {
+        "fmt": "decimal",
+        "text": "%2）",
+        "suff": "nothing"
+      },
+      {
+        "fmt": "decimalEnclosedCircle",
+        "text": "%3",
+        "suff": "nothing"
+      }
+    ],
+    "level_styles": [],
+    "bullet_levels": [
+      {
+        "fmt": "bullet",
+        "text": "",
+        "suff": "space",
+        "latin_font": "Symbol",
+        "font_hint": "default"
+      },
+      {
+        "fmt": "bullet",
+        "text": "o",
+        "suff": "space",
+        "latin_font": "Courier New",
+        "font_hint": "default"
+      },
+      {
+        "fmt": "bullet",
+        "text": "",
+        "suff": "space",
+        "latin_font": "Wingdings",
+        "font_hint": "default"
+      }
+    ],
+    "bullet_style": {},
+    "bullet_end_punct": null,
+    "unify_group_period": true,
+    "keep_with_children": true
+  },
+  "table": {
+    "border": "grid",
+    "border_sz": 4,
+    "width_pct": 100,
+    "align": "center",
+    "valign": "center",
+    "repeat_header": true,
+    "cant_split": true,
+    "landscape_if_cols_over": 8,
+    "text": {
+      "size_pt": 10.5,
+      "line_spacing": 1.0,
+      "first_line_indent_chars": 0,
+      "align": "center",
+      "space_before_pt": 2,
+      "space_after_pt": 2
+    },
+    "header": {
+      "bold": true
+    },
+    "caption": {
+      "enabled": true,
+      "position": "above",
+      "prefix": "表",
+      "prefix_sep": " ",
+      "seq_name": "表",
+      "scope": "chapter",
+      "chapter_level": 1,
+      "sep": "-",
+      "text_sep": " ",
+      "size_pt": 10.5,
+      "bold": false,
+      "align": "center",
+      "line_spacing": 1.0,
+      "space_before_pt": 6,
+      "space_after_pt": 2,
+      "keep_with_next": true,
+      "auto_generate": true
+    },
+    "recover_flattened": true
+  },
+  "figure": {
+    "max_width_pct": 100,
+    "space_before_pt": 6,
+    "space_after_pt": 0,
+    "caption": {
+      "enabled": true,
+      "position": "below",
+      "prefix": "图",
+      "prefix_sep": " ",
+      "seq_name": "图",
+      "scope": "chapter",
+      "chapter_level": 1,
+      "sep": "-",
+      "text_sep": " ",
+      "size_pt": 10.5,
+      "bold": true,
+      "align": "center",
+      "line_spacing": 1.0,
+      "space_before_pt": 2,
+      "space_after_pt": 6,
+      "auto_generate": true
+    },
+    "paragraph": {}
+  },
+  "cover": {
+    "enabled": true,
+    "top_blank_lines": 6,
+    "mid_blank_lines": 8,
+    "title": {
+      "size_pt": 26,
+      "bold": true,
+      "align": "center",
+      "line_spacing": 1.5,
+      "first_line_indent_chars": 0
+    },
+    "subtitle": {
+      "size_pt": 16,
+      "bold": false,
+      "align": "center",
+      "line_spacing": 1.5,
+      "first_line_indent_chars": 0
+    },
+    "meta": {
+      "size_pt": 14,
+      "align": "center",
+      "line_spacing": 1.5,
+      "first_line_indent_chars": 0
+    },
+    "require_title": false,
+    "bottom_blank_lines": 1,
+    "date_format": null,
+    "reflow": false
+  },
+  "header": {
+    "enabled": false,
+    "align": "center",
+    "size_pt": 9,
+    "text": null,
+    "styleref_level": 1,
+    "bottom_border": true,
+    "restyle_existing": true
+  },
+  "page_number": {
+    "enabled": true,
+    "font": "Times New Roman",
+    "size_pt": 10.5,
+    "align": "center",
+    "prefix": "",
+    "suffix": "",
+    "start": 1,
+    "front_matter_format": null,
+    "cover_numbered": true,
+    "front_matter_start": 1
+  },
+  "code": {
+    "size_pt": 10.5,
+    "latin_font": "Consolas",
+    "first_line_indent_chars": 0,
+    "line_spacing": 1.0,
+    "align": "left",
+    "shading": true,
+    "fill": "F6F8FA",
+    "border": true,
+    "border_sz": 4,
+    "border_color": "D7DCE3"
+  },
+  "quote": {
+    "size_pt": 12,
+    "italic": false,
+    "left_indent_chars": 2,
+    "first_line_indent_chars": 0,
+    "line_spacing": 1.5,
+    "as_body": true
+  },
+  "formula": {
+    "numbered": true,
+    "scope": "chapter",
+    "format": "({chapter}-{seq})",
+    "size_pt": 12,
+    "latin_font": "Cambria Math",
+    "space_before_pt": 6,
+    "space_after_pt": 6
+  },
+  "mermaid": {
+    "enabled": true,
+    "backend": null,
+    "font_pt": null,
+    "dpi": 192
+  }
+}
