@@ -1,0 +1,2429 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Skill Checkup · AI 技能深度体检工作台</title>
+  <style>
+    :root {
+      --bg: #F3F6FA;
+      --bg-elevated: #FFFFFF;
+      --bg-subtle: #EDF2F8;
+      --bg-hover: #E7EEF7;
+      --border: #DCE4F0;
+      --border-strong: #C3D0E2;
+      --ink: #0F1E3D;
+      --ink-secondary: #475569;
+      --ink-muted: #64748B;
+      --brand: #1E4ED8;
+      --brand-hover: #173EB0;
+      --brand-soft: #EBF1FF;
+      --brand-border: #B9CDFC;
+
+      --keep: #0B7A5C;
+      --keep-soft: #E7F7F2;
+      --keep-border: #A4DFCD;
+
+      --stash: #4F46E5;
+      --stash-soft: #EEF0FF;
+      --stash-border: #C4CAFD;
+
+      --project: #B45309;
+      --project-soft: #FEF5E7;
+      --project-border: #F5CE93;
+
+      --delete: #C81E3A;
+      --delete-soft: #FDF0F2;
+      --delete-border: #F4B5C0;
+
+      --shadow-sm: 0 1px 2px rgba(15, 30, 61, 0.05);
+      --shadow-md: 0 4px 16px rgba(15, 30, 61, 0.06), 0 1px 3px rgba(15, 30, 61, 0.04);
+      --shadow-lg: 0 12px 32px rgba(15, 30, 61, 0.10), 0 2px 6px rgba(15, 30, 61, 0.05);
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --font-sans: "PingFang SC", "Microsoft YaHei UI", "Segoe UI", -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: "Cascadia Mono", "JetBrains Mono", "SFMono-Regular", Consolas, Menlo, monospace;
+    }
+
+    html[data-theme="dark"] {
+      --bg: #0B1220;
+      --bg-elevated: #111B2E;
+      --bg-subtle: #18243C;
+      --bg-hover: #1E2D4A;
+      --border: #243451;
+      --border-strong: #33486E;
+      --ink: #F1F5F9;
+      --ink-secondary: #B8C7DE;
+      --ink-muted: #8396B4;
+      --brand: #5B8BFF;
+      --brand-hover: #7AA2FF;
+      --brand-soft: rgba(91, 139, 255, 0.16);
+      --brand-border: rgba(91, 139, 255, 0.42);
+
+      --keep: #34D399;
+      --keep-soft: rgba(52, 211, 153, 0.14);
+      --keep-border: rgba(52, 211, 153, 0.38);
+
+      --stash: #A5B4FC;
+      --stash-soft: rgba(165, 180, 252, 0.14);
+      --stash-border: rgba(165, 180, 252, 0.38);
+
+      --project: #FBBF24;
+      --project-soft: rgba(251, 191, 36, 0.14);
+      --project-border: rgba(251, 191, 36, 0.38);
+
+      --delete: #FB7185;
+      --delete-soft: rgba(251, 113, 133, 0.14);
+      --delete-border: rgba(251, 113, 133, 0.38);
+
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.25);
+      --shadow-md: 0 6px 20px rgba(0, 0, 0, 0.30);
+      --shadow-lg: 0 16px 40px rgba(0, 0, 0, 0.42);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    code, pre, .mono {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+    }
+    .num { font-variant-numeric: tabular-nums; }
+
+    /* Top Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: color-mix(in srgb, var(--bg-elevated) 90%, transparent);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar-inner {
+      max-width: 1380px;
+      margin: 0 auto;
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .brand-mark {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #0F1E3D 0%, #1E4ED8 100%);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 12px rgba(30, 78, 216, 0.25);
+      flex-shrink: 0;
+    }
+    .brand-title {
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .brand-tag {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--brand-soft);
+      color: var(--brand);
+      border: 1px solid var(--brand-border);
+    }
+    .brand-sub {
+      font-size: 12px;
+      color: var(--ink-muted);
+      margin-top: 1px;
+    }
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* Tactile Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 13px;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-elevated);
+      color: var(--ink);
+      box-shadow: var(--shadow-sm);
+      transition: transform 140ms ease, box-shadow 140ms ease, background 140ms ease, border-color 140ms ease;
+      user-select: none;
+      text-decoration: none;
+    }
+    .btn:hover {
+      background: var(--bg-hover);
+      border-color: var(--brand);
+      transform: translateY(-1px);
+      box-shadow: var(--shadow-md);
+    }
+    .btn:active { transform: translateY(0px); }
+    .btn:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+
+    .btn-primary {
+      background: linear-gradient(180deg, var(--brand) 0%, var(--brand-hover) 100%);
+      color: #FFFFFF;
+      border-color: var(--brand-hover);
+      box-shadow: 0 2px 8px rgba(30, 78, 216, 0.28);
+    }
+    .btn-primary:hover {
+      background: linear-gradient(180deg, var(--brand-hover) 0%, #123293 100%);
+      color: #FFFFFF;
+      border-color: #123293;
+      box-shadow: 0 6px 18px rgba(30, 78, 216, 0.34);
+    }
+    .btn-lg {
+      padding: 12px 22px;
+      font-size: 14px;
+      border-radius: 10px;
+    }
+    .btn-sm {
+      padding: 5px 10px;
+      font-size: 12px;
+      border-radius: 7px;
+    }
+    .btn-ghost {
+      background: transparent;
+      border-color: transparent;
+      box-shadow: none;
+      color: var(--ink-secondary);
+    }
+    .btn-ghost:hover {
+      background: var(--bg-subtle);
+      border-color: var(--border);
+      box-shadow: none;
+      transform: none;
+    }
+
+    /* Main Shell: Left Cockpit Rail + Right Content Stage */
+    .shell {
+      max-width: 1380px;
+      margin: 0 auto;
+      padding: 20px 24px 56px;
+      display: grid;
+      grid-template-columns: 276px minmax(0, 1fr);
+      gap: 24px;
+      align-items: start;
+    }
+    @media (max-width: 1020px) {
+      .shell { grid-template-columns: 1fr; padding: 16px; }
+      .rail { position: static !important; }
+    }
+
+    /* Left Cockpit Rail */
+    .rail {
+      position: sticky;
+      top: 76px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .panel {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-md);
+    }
+    .gauge-card {
+      padding: 18px 18px 16px;
+      text-align: center;
+    }
+    .gauge-eyebrow {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      margin-bottom: 6px;
+    }
+    .gauge-wrap {
+      position: relative;
+      width: 210px;
+      height: 118px;
+      margin: 0 auto;
+    }
+    .gauge-center {
+      position: absolute;
+      left: 0; right: 0; bottom: 2px;
+      text-align: center;
+    }
+    .gauge-value {
+      font-size: 24px;
+      font-weight: 800;
+      font-family: var(--font-mono);
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+    }
+    .gauge-unit {
+      font-size: 11px;
+      color: var(--ink-muted);
+      margin-top: 2px;
+    }
+    .gauge-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 10px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .gauge-compare {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--border);
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--ink-secondary);
+    }
+
+    /* Stepper Nav */
+    .stepper {
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .step-item {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--ink-secondary);
+      text-align: left;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 140ms ease;
+    }
+    .step-item:hover {
+      background: var(--bg-subtle);
+      color: var(--ink);
+      border-color: var(--border);
+    }
+    .step-item[data-active="true"] {
+      background: var(--brand-soft);
+      color: var(--brand);
+      border-color: var(--brand-border);
+      font-weight: 700;
+    }
+    .step-num {
+      width: 24px;
+      height: 24px;
+      border-radius: 7px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 700;
+      font-family: var(--font-mono);
+      background: var(--bg-subtle);
+      color: var(--ink-muted);
+      flex-shrink: 0;
+    }
+    .step-item[data-active="true"] .step-num {
+      background: var(--brand);
+      color: #fff;
+    }
+    .step-meta { flex: 1; min-width: 0; }
+    .step-title { font-size: 13px; line-height: 1.25; }
+    .step-sub { font-size: 11px; color: var(--ink-muted); font-weight: 400; margin-top: 2px; }
+    .step-badge {
+      font-size: 11px;
+      font-family: var(--font-mono);
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--delete-soft);
+      color: var(--delete);
+    }
+    .step-badge.brand {
+      background: var(--brand);
+      color: #fff;
+    }
+
+    /* Tier Summary Mini-Buttons in Rail */
+    .rail-tiers {
+      padding: 12px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .tier-mini {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      padding: 9px 10px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 140ms ease;
+    }
+    .tier-mini:hover {
+      transform: translateY(-1px);
+      border-color: var(--brand);
+      box-shadow: var(--shadow-sm);
+    }
+    .tier-mini-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+    }
+    .tier-dot {
+      width: 8px; height: 8px; border-radius: 50%;
+    }
+    .tier-mini-num {
+      font-size: 17px;
+      font-weight: 800;
+      font-family: var(--font-mono);
+      line-height: 1.1;
+    }
+    .tier-mini-lbl {
+      font-size: 11px;
+      color: var(--ink-secondary);
+      margin-top: 4px;
+      font-weight: 600;
+    }
+
+    /* Stage Container */
+    .stage {
+      display: none;
+      flex-direction: column;
+      gap: 18px;
+    }
+    .stage[data-active="true"] {
+      display: flex;
+      animation: fadeSlide 140ms ease-out forwards;
+    }
+    @keyframes fadeSlide {
+      from { opacity: 0.72; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 22px 24px;
+      box-shadow: var(--shadow-md);
+    }
+    .card-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+    .card-title {
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      margin: 0;
+    }
+    .card-desc {
+      font-size: 13px;
+      color: var(--ink-secondary);
+      margin: 4px 0 0;
+    }
+
+    /* Onboarding 3-Step Guide Strip */
+    .howto-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      padding: 16px 18px;
+      border-radius: var(--radius-lg);
+      background: linear-gradient(135deg, var(--brand-soft) 0%, var(--bg-elevated) 75%);
+      border: 1px solid var(--brand-border);
+    }
+    @media (max-width: 760px) { .howto-strip { grid-template-columns: 1fr; } }
+    .howto-step {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+    }
+    .howto-num {
+      width: 24px; height: 24px; border-radius: 999px;
+      background: var(--brand); color: #fff;
+      font-size: 12px; font-weight: 700; font-family: var(--font-mono);
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0; margin-top: 1px;
+    }
+    .howto-step h4 { margin: 0; font-size: 13px; font-weight: 700; }
+    .howto-step p { margin: 2px 0 0; font-size: 12px; color: var(--ink-secondary); }
+
+    /* KPI Row */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+    }
+    @media (max-width: 860px) { .kpi-grid { grid-template-columns: repeat(2, 1fr); } }
+    .kpi-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+      box-shadow: var(--shadow-sm);
+    }
+    .kpi-label { font-size: 12px; color: var(--ink-muted); font-weight: 500; }
+    .kpi-val {
+      font-size: 26px; font-weight: 800; font-family: var(--font-mono);
+      margin-top: 6px; line-height: 1.15; letter-spacing: -0.02em;
+    }
+    .kpi-note { font-size: 12px; color: var(--ink-secondary); margin-top: 6px; }
+
+    /* 4-Tier Plain-Language Glossary Cards */
+    .glossary-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+    @media (max-width: 900px) { .glossary-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 540px) { .glossary-grid { grid-template-columns: 1fr; } }
+    .glossary-card {
+      padding: 14px 15px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      background: var(--bg);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      cursor: pointer;
+      transition: transform 140ms ease, box-shadow 140ms ease, border-color 140ms ease;
+    }
+    .glossary-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--brand);
+    }
+    .glossary-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .glossary-pill {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 3px 9px; border-radius: 999px;
+      font-size: 12px; font-weight: 700;
+    }
+    .glossary-card p { margin: 0; font-size: 12px; color: var(--ink-secondary); line-height: 1.5; }
+    .glossary-foot {
+      margin-top: auto;
+      padding-top: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--brand);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    /* Proportional Stacked Bar */
+    .seg-bar {
+      height: 14px;
+      border-radius: 999px;
+      overflow: hidden;
+      display: flex;
+      gap: 2px;
+      background: var(--bg-subtle);
+      margin-bottom: 14px;
+    }
+    .seg-piece {
+      height: 100%;
+      transition: width 320ms cubic-bezier(0.22, 1, 0.36, 1);
+      cursor: pointer;
+    }
+
+    /* Clickable Diagnostic / Bloat Cards */
+    .two-col {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 18px;
+    }
+    @media (max-width: 880px) { .two-col { grid-template-columns: 1fr; } }
+
+    .click-row {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding: 13px 15px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      background: var(--bg);
+      cursor: pointer;
+      transition: transform 140ms ease, border-color 140ms ease, box-shadow 140ms ease, background 140ms ease;
+    }
+    .click-row:hover {
+      transform: translateY(-2px);
+      border-color: var(--brand);
+      background: var(--bg-elevated);
+      box-shadow: var(--shadow-md);
+    }
+    .click-row-top {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .click-cta {
+      display: inline-flex; align-items: center; gap: 4px;
+      font-size: 12px; font-weight: 600; color: var(--brand);
+      padding: 2px 9px; border-radius: 999px;
+      background: var(--brand-soft);
+      border: 1px solid var(--brand-border);
+      white-space: nowrap;
+    }
+    .progress-track {
+      height: 7px; border-radius: 999px; background: var(--bg-subtle); overflow: hidden;
+    }
+    .progress-fill { height: 100%; border-radius: 999px; }
+
+    /* Issue Cards with Tactile Toggle Switch */
+    .issue-card {
+      padding: 18px 20px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      background: var(--bg);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .issue-card.critical { border-left: 4px solid var(--delete); }
+    .issue-card.warning { border-left: 4px solid var(--project); }
+    .issue-card.info { border-left: 4px solid var(--brand); }
+    .issue-top {
+      display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    }
+    .sev-chip {
+      font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 6px;
+    }
+    .sev-chip.critical { background: var(--delete-soft); color: var(--delete); border: 1px solid var(--delete-border); }
+    .sev-chip.warning { background: var(--project-soft); color: var(--project); border: 1px solid var(--project-border); }
+    .sev-chip.info { background: var(--brand-soft); color: var(--brand); border: 1px solid var(--brand-border); }
+
+    .fix-toggle-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      cursor: pointer;
+      transition: border-color 140ms ease;
+    }
+    .fix-toggle-bar:hover { border-color: var(--brand); }
+
+    /* Real Tactile Switch */
+    .switch {
+      position: relative;
+      width: 42px; height: 24px;
+      border-radius: 999px;
+      background: var(--border-strong);
+      transition: background 180ms ease;
+      flex-shrink: 0;
+    }
+    .switch::after {
+      content: "";
+      position: absolute;
+      top: 3px; left: 3px;
+      width: 18px; height: 18px;
+      border-radius: 50%;
+      background: #fff;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.22);
+      transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .switch[data-on="true"] { background: var(--brand); }
+    .switch[data-on="true"]::after { transform: translateX(18px); }
+
+    /* Tool Directory Panorama */
+    .tool-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 10px;
+    }
+    .tool-tile {
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+    }
+
+    /* Triage Toolbar & Table */
+    .toolbar {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .toolbar-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .input, .select {
+      padding: 9px 12px;
+      border-radius: 9px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg);
+      color: var(--ink);
+      font-size: 13px;
+      font-family: inherit;
+      transition: border-color 140ms ease, box-shadow 140ms ease;
+    }
+    .input:focus, .select:focus {
+      outline: none;
+      border-color: var(--brand);
+      box-shadow: 0 0 0 3px var(--brand-soft);
+    }
+    .search-input { flex: 1; min-width: 220px; }
+
+    .filter-pills {
+      display: flex; flex-wrap: wrap; gap: 6px;
+    }
+    .pill {
+      padding: 6px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-elevated);
+      color: var(--ink-secondary);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 140ms ease;
+    }
+    .pill:hover { border-color: var(--brand); color: var(--brand); }
+    .pill[data-active="true"] {
+      background: var(--brand);
+      color: #fff;
+      border-color: var(--brand);
+    }
+
+    /* Skill Item Card List (Much clearer & more spacious than cramped tables!) */
+    .skill-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .skill-row {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 14px;
+      align-items: center;
+      transition: border-color 140ms ease, box-shadow 140ms ease;
+    }
+    .skill-row:hover {
+      border-color: var(--border-strong);
+      box-shadow: var(--shadow-sm);
+    }
+    .skill-row[data-modified="true"] {
+      border-color: var(--brand-border);
+      background: linear-gradient(90deg, var(--brand-soft) 0%, var(--bg-elevated) 24%);
+    }
+    @media (max-width: 820px) {
+      .skill-row { grid-template-columns: 1fr; align-items: stretch; }
+    }
+    .skill-head {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .skill-name {
+      font-family: var(--font-mono);
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--ink);
+      word-break: break-all;
+    }
+    .chip {
+      display: inline-flex; align-items: center; gap: 4px;
+      padding: 2px 8px; border-radius: 6px;
+      font-size: 11px; font-weight: 600;
+    }
+    .chip-neutral { background: var(--bg-subtle); color: var(--ink-secondary); }
+    .chip-used { background: var(--keep-soft); color: var(--keep); border: 1px solid var(--keep-border); }
+    .chip-warn { background: var(--project-soft); color: var(--project); border: 1px solid var(--project-border); }
+    .chip-danger { background: var(--delete-soft); color: var(--delete); border: 1px solid var(--delete-border); }
+    .chip-mod { background: var(--brand); color: #fff; }
+    .skill-reason {
+      font-size: 12.5px;
+      color: var(--ink-secondary);
+      margin-top: 5px;
+      line-height: 1.5;
+    }
+
+    /* Tactile 4-Way Segmented Decision Control */
+    .seg-control {
+      display: inline-grid;
+      grid-template-columns: repeat(4, minmax(72px, 1fr));
+      gap: 4px;
+      padding: 4px;
+      border-radius: 10px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+    }
+    .seg-btn {
+      padding: 7px 8px;
+      border-radius: 7px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--ink-secondary);
+      font-size: 12px;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 130ms ease;
+    }
+    .seg-btn:hover {
+      background: var(--bg-elevated);
+      color: var(--ink);
+    }
+    .seg-btn[data-tier="keep"][data-active="true"] {
+      background: var(--keep); color: #fff; border-color: var(--keep);
+      box-shadow: 0 2px 6px rgba(11, 122, 92, 0.25);
+    }
+    .seg-btn[data-tier="stash"][data-active="true"] {
+      background: var(--stash); color: #fff; border-color: var(--stash);
+      box-shadow: 0 2px 6px rgba(79, 70, 229, 0.25);
+    }
+    .seg-btn[data-tier="project"][data-active="true"] {
+      background: var(--project); color: #fff; border-color: var(--project);
+      box-shadow: 0 2px 6px rgba(180, 83, 9, 0.25);
+    }
+    .seg-btn[data-tier="delete"][data-active="true"] {
+      background: var(--delete); color: #fff; border-color: var(--delete);
+      box-shadow: 0 2px 6px rgba(200, 30, 58, 0.25);
+    }
+
+    .proj-path-box {
+      margin-top: 8px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-size: 12px;
+    }
+    .proj-path-box input {
+      flex: 1;
+      min-width: 240px;
+      padding: 5px 10px;
+      font-size: 12px;
+      font-family: var(--font-mono);
+      border-radius: 7px;
+      border: 1px solid var(--project-border);
+      background: var(--project-soft);
+      color: var(--ink);
+    }
+
+    /* Stage 4: Change Ledger & Prompt Studio */
+    .ledger-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 280px;
+      overflow-y: auto;
+    }
+    .ledger-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 9px 12px;
+      border-radius: 9px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      font-size: 12.5px;
+    }
+    .prompt-box {
+      width: 100%;
+      min-height: 320px;
+      padding: 16px 18px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-strong);
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 13px;
+      line-height: 1.65;
+      resize: vertical;
+      white-space: pre-wrap;
+    }
+    .prompt-hero {
+      padding: 20px 22px;
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--brand-border);
+      background: linear-gradient(135deg, var(--brand-soft) 0%, var(--bg-elevated) 60%);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    /* Bottom Stage Navigation Bar */
+    .stage-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-top: 6px;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #0F1E3D;
+      color: #fff;
+      padding: 11px 20px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: var(--shadow-lg);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 220ms ease;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .conflict-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 12px;
+    }
+
+    /* Step 2B: Disabled Skills Selective Re-enable Workbench */
+    .disabled-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      transition: all 140ms ease;
+    }
+    .disabled-row:hover {
+      border-color: var(--brand-border);
+      background: var(--bg-elevated);
+    }
+    .disabled-row[data-reenable="true"] {
+      border-color: var(--keep-border);
+      background: linear-gradient(90deg, var(--keep-soft) 0%, var(--bg-elevated) 35%);
+    }
+    .reenable-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-elevated);
+      color: var(--ink-secondary);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 140ms ease;
+    }
+    .reenable-btn:hover { border-color: var(--keep); color: var(--keep); }
+    .reenable-btn[data-on="true"] {
+      background: var(--keep);
+      border-color: var(--keep);
+      color: #fff;
+      box-shadow: 0 2px 8px rgba(11, 122, 92, 0.24);
+    }
+    .what-changes {
+      font-size: 12.5px;
+      padding: 8px 12px;
+      border-radius: 8px;
+      background: var(--keep-soft);
+      border: 1px solid var(--keep-border);
+      color: var(--keep);
+      font-weight: 500;
+    }
+    .chip-domain {
+      background: var(--brand-soft);
+      color: var(--brand);
+      border: 1px solid var(--brand-border);
+    }
+  </style>
+</head>
+<body>
+  <!-- Sticky Topbar -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title">
+            Skill Checkup 技能体检工作台
+            <span class="brand-tag" id="source-mode-badge">通用体检报告</span>
+          </div>
+          <div class="brand-sub" id="scan-meta-line">正在读取扫描数据…</div>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <button class="btn btn-sm" onclick="toggleTheme()" id="theme-btn" title="切换深浅色模式">◐ 切换主题</button>
+        <button class="btn btn-sm" onclick="resetAllChanges()" title="撤销所有手动调整，回到初始建议">↺ 恢复初始建议</button>
+        <button class="btn btn-primary btn-sm" onclick="goStage(4)">
+          <span id="top-cta-text">生成 AI 执行指令</span> →
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="shell">
+    <!-- Left Precision Cockpit Rail -->
+    <aside class="rail">
+      <!-- Live Telemetry Gauge -->
+      <div class="panel gauge-card">
+        <div class="gauge-eyebrow">常驻上下文健康仪表</div>
+        <div class="gauge-wrap">
+          <svg viewBox="0 0 220 124" width="210" height="118">
+            <path d="M 22 110 A 88 88 0 0 1 198 110" fill="none" stroke="var(--bg-subtle)" stroke-width="14" stroke-linecap="round"/>
+            <!-- 50% healthy tick -->
+            <path id="gauge-arc" d="M 22 110 A 88 88 0 0 1 198 110" fill="none" stroke="var(--keep)" stroke-width="14" stroke-linecap="round"
+                  stroke-dasharray="276.46" stroke-dashoffset="200" style="transition: stroke-dashoffset 400ms cubic-bezier(0.22,1,0.36,1), stroke 250ms ease;"/>
+          </svg>
+          <div class="gauge-center">
+            <div class="gauge-value" id="gauge-tok">0</div>
+            <div class="gauge-unit" id="gauge-pct">常驻 tokens</div>
+          </div>
+        </div>
+        <div class="gauge-status" id="gauge-status">计算中…</div>
+        <div class="gauge-compare">
+          <span>体检前：<strong class="mono" id="before-tok-val">-</strong></span>
+          <span id="delta-tok-val" class="mono" style="font-weight:700;">-</span>
+        </div>
+      </div>
+
+      <!-- 4-Stage Guided Stepper -->
+      <nav class="panel stepper" aria-label="体检步骤导航">
+        <button class="step-item" data-stage="1" data-active="true" onclick="goStage(1)">
+          <span class="step-num">1</span>
+          <span class="step-meta">
+            <div class="step-title">体检总览与结构</div>
+            <div class="step-sub">看清膨胀源与 4 类处置</div>
+          </span>
+        </button>
+        <button class="step-item" data-stage="2" data-active="false" onclick="goStage(2)">
+          <span class="step-num">2</span>
+          <span class="step-meta">
+            <div class="step-title">隐藏关闭与排障</div>
+            <div class="step-sub">揪出偷关配置与路径错位</div>
+          </span>
+          <span class="step-badge" id="nav-issues-badge">0</span>
+        </button>
+        <button class="step-item" data-stage="3" data-active="false" onclick="goStage(3)">
+          <span class="step-num">3</span>
+          <span class="step-meta">
+            <div class="step-title">逐项决策工作台</div>
+            <div class="step-sub">点选每个 Skill 的去留</div>
+          </span>
+        </button>
+        <button class="step-item" data-stage="4" data-active="false" onclick="goStage(4)">
+          <span class="step-num">4</span>
+          <span class="step-meta">
+            <div class="step-title">复制 AI 执行指令</div>
+            <div class="step-sub">粘贴回对话框，免敲命令</div>
+          </span>
+          <span class="step-badge brand" id="nav-changes-badge" style="display:none;">0</span>
+        </button>
+      </nav>
+
+      <!-- Live 4-Tier Counters (Clickable!) -->
+      <div class="panel rail-tiers" title="点击任意分类直接跳转到筛选清单">
+        <button class="tier-mini" onclick="jumpTier('keep')">
+          <div class="tier-mini-top">
+            <span class="tier-mini-num" id="rail-keep" style="color:var(--keep);">0</span>
+            <span class="tier-dot" style="background:var(--keep);"></span>
+          </div>
+          <span class="tier-mini-lbl">全局常驻 →</span>
+        </button>
+        <button class="tier-mini" onclick="jumpTier('stash')">
+          <div class="tier-mini-top">
+            <span class="tier-mini-num" id="rail-stash" style="color:var(--stash);">0</span>
+            <span class="tier-dot" style="background:var(--stash);"></span>
+          </div>
+          <span class="tier-mini-lbl">暂存停用 →</span>
+        </button>
+        <button class="tier-mini" onclick="jumpTier('project')">
+          <div class="tier-mini-top">
+            <span class="tier-mini-num" id="rail-project" style="color:var(--project);">0</span>
+            <span class="tier-dot" style="background:var(--project);"></span>
+          </div>
+          <span class="tier-mini-lbl">移入单项目 →</span>
+        </button>
+        <button class="tier-mini" onclick="jumpTier('delete')">
+          <div class="tier-mini-top">
+            <span class="tier-mini-num" id="rail-delete" style="color:var(--delete);">0</span>
+            <span class="tier-dot" style="background:var(--delete);"></span>
+          </div>
+          <span class="tier-mini-lbl">卸载清理 →</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Right Main Stage Area -->
+    <main>
+      <!-- ================= STAGE 1: OVERVIEW ================= -->
+      <section class="stage" id="stage-1" data-active="true">
+        <!-- 3-Step User Guide -->
+        <div class="howto-strip">
+          <div class="howto-step">
+            <div class="howto-num">1</div>
+            <div>
+              <h4>看体检诊断与隐藏坑</h4>
+              <p>先看全局体量、膨胀元凶，以及哪些 Skill 被后台配置悄悄关掉了。</p>
+            </div>
+          </div>
+          <div class="howto-step">
+            <div class="howto-num">2</div>
+            <div>
+              <h4>在工作台随手点选去留</h4>
+              <p>每个 Skill 点一下即可切换处置方式，系统会自动记录你的每一次修改。</p>
+            </div>
+          </div>
+          <div class="howto-step">
+            <div class="howto-num">3</div>
+            <div>
+              <h4>复制一句话，交给 AI 执行</h4>
+              <p>不需要懂命令行！第 4 步自动生成给 AI 的指令，粘贴回对话框即可代劳。</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4 KPI Cards -->
+        <div class="kpi-grid" id="kpi-grid"></div>
+
+        <!-- Plain-Language 4-Tier Guide (Fixes "冷库/冷酷" confusion!) -->
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">四种处置方式一眼看懂（点击卡片直接筛选对应清单）</h2>
+              <p class="card-desc">不用纠结“删了怕后悔”——除了直接卸载，还可以把低频好工具设为「暂存停用」或「移入单项目」，实现平时 0 Token 负担。</p>
+            </div>
+          </div>
+          <div class="seg-bar" id="tier-seg-bar"></div>
+          <div class="glossary-grid">
+            <div class="glossary-card" onclick="jumpTier('keep')">
+              <div class="glossary-head">
+                <span class="glossary-pill" style="background:var(--keep-soft);color:var(--keep);border:1px solid var(--keep-border);">● 全局常驻</span>
+                <strong class="mono num" id="g-keep" style="color:var(--keep);">0</strong>
+              </div>
+              <p><strong>每天高频使用的主力技能。</strong>在所有项目的每次对话中默认可见，建议控制在 15–30 个（常驻 &lt; 5,000 tokens）。</p>
+              <div class="glossary-foot"><span>筛选查看</span><span>→</span></div>
+            </div>
+
+            <div class="glossary-card" onclick="jumpTier('stash')">
+              <div class="glossary-head">
+                <span class="glossary-pill" style="background:var(--stash-soft);color:var(--stash);border:1px solid var(--stash-border);">⏸ 暂存停用</span>
+                <strong class="mono num" id="g-stash" style="color:var(--stash);">0</strong>
+              </div>
+              <p><strong>保留文件，但先暂停加载（不占 1 个 Token）。</strong>好比把换季衣服收进衣柜：不删除，哪天想用时让 AI 重新启用即可秒恢复。</p>
+              <div class="glossary-foot"><span>筛选查看</span><span>→</span></div>
+            </div>
+
+            <div class="glossary-card" onclick="jumpTier('project')">
+              <div class="glossary-head">
+                <span class="glossary-pill" style="background:var(--project-soft);color:var(--project);border:1px solid var(--project-border);">📁 移入单项目</span>
+                <strong class="mono num" id="g-project" style="color:var(--project);">0</strong>
+              </div>
+              <p><strong>只在特定项目文件夹里生效。</strong>移到该项目的 <code>.agents/skills/</code> 中，打开这个项目自动武装，离开该项目全局 0 负担。</p>
+              <div class="glossary-foot"><span>筛选查看</span><span>→</span></div>
+            </div>
+
+            <div class="glossary-card" onclick="jumpTier('delete')">
+              <div class="glossary-head">
+                <span class="glossary-pill" style="background:var(--delete-soft);color:var(--delete);border:1px solid var(--delete-border);">✕ 卸载清理</span>
+                <strong class="mono num" id="g-delete" style="color:var(--delete);">0</strong>
+              </div>
+              <p><strong>长期 0 使用、重复撞车或垃圾文件。</strong>清理后自动进入回收站/备份快照，7 天内随时可无损反悔恢复。</p>
+              <div class="glossary-foot"><span>筛选查看</span><span>→</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bloat Sources & Top Used -->
+        <div class="two-col">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">主要膨胀源解剖</h2>
+                <p class="card-desc">点击任意一项，直接跳转到工作台筛选并批量处置。</p>
+              </div>
+            </div>
+            <div id="bloat-list" style="display:flex;flex-direction:column;gap:10px;"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">历史真实高频 TOP 10</h2>
+                <p class="card-desc" id="sessions-subtitle">基于本地真实会话调用记录统计</p>
+              </div>
+            </div>
+            <div id="top-used-box" style="display:flex;flex-direction:column;gap:8px;"></div>
+          </div>
+        </div>
+
+        <!-- Overlap / Conflicts (rendered if present) -->
+        <div class="card" id="conflicts-card" style="display:none;">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">同类技能「撞车内战」清单</h2>
+              <p class="card-desc">同一类任务装了太多相似 Skill 时，AI 的注意力会被分散、路由变差。每条赛道建议只保留 1–2 个最强主力。</p>
+            </div>
+          </div>
+          <div class="conflict-grid" id="conflicts-grid"></div>
+        </div>
+
+        <div class="stage-footer">
+          <span style="font-size:12px;color:var(--ink-muted);">第 1 步 / 共 4 步</span>
+          <button class="btn btn-primary" onclick="goStage(2)">下一步：检查隐藏关闭与配置问题 →</button>
+        </div>
+      </section>
+
+      <!-- ================= STAGE 2: HIDDEN DISABLED & TOOLS ================= -->
+      <section class="stage" id="stage-2" data-active="false">
+        <!-- Plain-Language Stage 2 Intro -->
+        <div class="howto-strip" style="grid-template-columns:repeat(2,1fr);">
+          <div class="howto-step">
+            <div class="howto-num">A</div>
+            <div>
+              <h4>揪出「被隐藏关闭」的 Skill，想用谁就点谁恢复</h4>
+              <p>下方直接列出所有被 Claude / Codex / .skillignore 关掉的 Skill。点击右侧开关即可逐个重新启用，不需要全开或全关。</p>
+            </div>
+          </div>
+          <div class="howto-step">
+            <div class="howto-num">B</div>
+            <div>
+              <h4>修复「工具找不到 Skill」的路径与同步错误</h4>
+              <p>如果某个工具（如 Antigravity）在对话框里输 <code>/</code> 搜不到全局 Skill，通常是同步到了错误目录，打开修复开关即可让 AI 改对。</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 2A: Selective Re-enable Workbench for Disabled Skills -->
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">2A · 被配置关闭的 Skill 恢复台（可逐个选择重新启用）</h2>
+              <p class="card-desc" id="disabled-workbench-sub">检测到以下 Skill 当前处于配置关闭或暂存停用状态，打开开关即可恢复为「全局常驻」。</p>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;" id="disabled-batch-btns">
+              <button class="btn btn-sm" onclick="batchReenable(true)" style="color:var(--keep);">✓ 当前列表全部重新启用</button>
+              <button class="btn btn-sm" onclick="batchReenable(false)">全部保持关闭</button>
+            </div>
+          </div>
+
+          <div class="toolbar" id="disabled-toolbar" style="margin-bottom:12px;">
+            <div class="toolbar-row" style="justify-content:space-between;">
+              <div class="filter-pills" id="disabled-source-pills"></div>
+              <input id="disabled-search" class="input" style="min-width:220px;padding:7px 11px;font-size:12.5px;" type="text" placeholder="搜索被关闭的 Skill 名称…" oninput="renderDisabledWorkbench()" />
+            </div>
+          </div>
+
+          <div id="disabled-live-list" style="display:flex;flex-direction:column;gap:8px;max-height:420px;overflow-y:auto;"></div>
+          <div id="disabled-zombies-box" style="margin-top:12px;"></div>
+        </div>
+
+        <!-- Card 2B: Tool Path & Sync Diagnostics -->
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">2B · 工具同步路径与配置问题排障</h2>
+              <p class="card-desc">只列出真正影响“能不能搜到/调用 Skill”的系统级配置问题，每张卡片都写明了「修完后会怎样」。</p>
+            </div>
+          </div>
+          <div id="issues-list" style="display:flex;flex-direction:column;gap:12px;"></div>
+        </div>
+
+        <!-- Card 2C: Global Structure Panorama -->
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">2C · 本机各 AI 工具 Skill 目录全景</h2>
+              <p class="card-desc">一眼看清你的电脑上各个 AI 工具分别挂载了多少 Skill，以及当前工作区已隔离的项目级 Skill。</p>
+            </div>
+          </div>
+          <div class="tool-grid" id="tools-grid"></div>
+          <div id="ws-skills-box" style="margin-top:14px;"></div>
+        </div>
+
+        <div class="stage-footer">
+          <button class="btn" onclick="goStage(1)">← 返回第 1 步</button>
+          <button class="btn btn-primary" onclick="goStage(3)">下一步：进入逐项决策工作台 →</button>
+        </div>
+      </section>
+
+      <!-- ================= STAGE 3: INTERACTIVE TRIAGE ================= -->
+      <section class="stage" id="stage-3" data-active="false">
+        <div class="card" style="padding:18px 20px;">
+          <div class="toolbar">
+            <div class="toolbar-row">
+              <input id="q-search" class="input search-input" type="text" placeholder="搜索 Skill 名称、功能赛道或体检诊断理由（例如 ppt / excel / lark）…" oninput="renderSkillList()" />
+              <select id="q-cat" class="select" onchange="renderSkillList()">
+                <option value="all">全部功能赛道</option>
+              </select>
+              <select id="q-sort" class="select" onchange="renderSkillList()">
+                <option value="tier">按处置方式分组</option>
+                <option value="tokens">按常驻 Token 从高到低</option>
+                <option value="use">按历史使用次数从高到低</option>
+                <option value="name">按名称 A-Z</option>
+              </select>
+            </div>
+
+            <div class="toolbar-row" style="justify-content:space-between;">
+              <div class="filter-pills" id="triage-pills">
+                <button class="pill" data-f="all" data-active="true" onclick="setListFilter('all')">全部</button>
+                <button class="pill" data-f="keep" onclick="setListFilter('keep')">全局常驻</button>
+                <button class="pill" data-f="stash" onclick="setListFilter('stash')">暂存停用</button>
+                <button class="pill" data-f="project" onclick="setListFilter('project')">移入单项目</button>
+                <button class="pill" data-f="delete" onclick="setListFilter('delete')">卸载清理</button>
+                <button class="pill" data-f="used" onclick="setListFilter('used')">历史用过</button>
+                <button class="pill" data-f="hidden_off" onclick="setListFilter('hidden_off')">被隐藏关闭</button>
+                <button class="pill" data-f="modified" onclick="setListFilter('modified')">我手动改过的</button>
+              </div>
+              <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+                <span style="font-size:12px;color:var(--ink-muted);">快捷方案：</span>
+                <button class="btn btn-sm" onclick="applyPreset('recommended')">推荐平衡</button>
+                <button class="btn btn-sm" onclick="applyPreset('minimal')">极简模式</button>
+                <button class="btn btn-sm" onclick="applyPreset('conservative')">用过的全常驻</button>
+              </div>
+            </div>
+
+            <div class="toolbar-row" style="justify-content:space-between;padding-top:8px;border-top:1px dashed var(--border);">
+              <span id="list-showing" style="font-size:12px;color:var(--ink-secondary);font-weight:600;"></span>
+              <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+                <span style="font-size:12px;color:var(--ink-muted);">将当前筛选结果批量设为：</span>
+                <button class="btn btn-sm" onclick="batchApply('keep')" style="color:var(--keep);">全局常驻</button>
+                <button class="btn btn-sm" onclick="batchApply('stash')" style="color:var(--stash);">暂存停用</button>
+                <button class="btn btn-sm" onclick="batchApply('project')" style="color:var(--project);">移入单项目</button>
+                <button class="btn btn-sm" onclick="batchApply('delete')" style="color:var(--delete);">卸载清理</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="skill-list" id="skill-list"></div>
+
+        <div class="stage-footer">
+          <button class="btn" onclick="goStage(2)">← 返回第 2 步</button>
+          <button class="btn btn-primary" onclick="goStage(4)">选好了！去第 4 步生成给 AI 的执行指令 →</button>
+        </div>
+      </section>
+
+      <!-- ================= STAGE 4: RECORD & AGENT PROMPT STUDIO ================= -->
+      <section class="stage" id="stage-4" data-active="false">
+        <!-- Hero Copy Banner -->
+        <div class="prompt-hero">
+          <div style="max-width:600px;">
+            <div style="font-size:12px;font-weight:700;color:var(--brand);margin-bottom:4px;">STEP 4 · 零命令行交付</div>
+            <h2 style="margin:0;font-size:19px;font-weight:800;">把下面这段话复制粘贴给你的 AI，它会自动帮你全部办妥</h2>
+            <p style="margin:6px 0 0;font-size:13px;color:var(--ink-secondary);">
+              你不需要自己打开终端敲任何命令。指令里已经完整记录了你的最终方案、手动调整、隐藏配置修复以及安全备份要求。
+            </p>
+          </div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;">
+            <button class="btn btn-primary btn-lg" onclick="copyAgentPrompt()">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              一键复制给 AI 的执行指令
+            </button>
+            <button class="btn" onclick="downloadDecisionJson()">↓ 导出决策记录 JSON</button>
+          </div>
+        </div>
+
+        <!-- Recorded User Operations Ledger -->
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">已自动记录的操作与修复项</h2>
+              <p class="card-desc" id="ledger-subtitle">你在网页上的每一次点击都已自动保存在本地浏览器，刷新不会丢失。</p>
+            </div>
+            <button class="btn btn-sm btn-ghost" onclick="resetAllChanges()">↺ 清空手动调整</button>
+          </div>
+
+          <!-- Safety Switches -->
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;margin-bottom:14px;">
+            <div class="fix-toggle-bar" onclick="toggleSafety('backup')">
+              <div>
+                <div style="font-size:12.5px;font-weight:700;">执行前自动全量备份</div>
+                <div style="font-size:11.5px;color:var(--ink-muted);">随时可回滚到改造前状态</div>
+              </div>
+              <div class="switch" id="sw-backup" data-on="true"></div>
+            </div>
+            <div class="fix-toggle-bar" onclick="toggleSafety('protect_links')">
+              <div>
+                <div style="font-size:12.5px;font-weight:700;">保护外部工具软链不误删</div>
+                <div style="font-size:11.5px;color:var(--ink-muted);">保留 ego-browser / 第三方自带技能</div>
+              </div>
+              <div class="switch" id="sw-protect_links" data-on="true"></div>
+            </div>
+            <div class="fix-toggle-bar" onclick="toggleSafety('verify_report')">
+              <div>
+                <div style="font-size:12.5px;font-weight:700;">执行后输出前后对比验收表</div>
+                <div style="font-size:11.5px;color:var(--ink-muted);">核对最终常驻 Token 与工具可见数</div>
+              </div>
+              <div class="switch" id="sw-verify_report" data-on="true"></div>
+            </div>
+          </div>
+
+          <div class="ledger-list" id="ledger-list"></div>
+        </div>
+
+        <!-- Generated Natural-Language Prompt Preview -->
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">自动生成的 AI 执行指令（可直接编辑微调后复制）</h2>
+              <p class="card-desc">兼容 Antigravity、Claude Code、Codex、Cursor、Trae 等任何支持执行工具的 AI Agent。</p>
+            </div>
+            <button class="btn btn-primary btn-sm" onclick="copyAgentPrompt()">📋 复制全文</button>
+          </div>
+          <textarea id="agent-prompt-box" class="prompt-box" spellcheck="false"></textarea>
+        </div>
+
+        <div class="stage-footer">
+          <button class="btn" onclick="goStage(3)">← 返回第 3 步继续微调</button>
+          <button class="btn btn-primary" onclick="copyAgentPrompt()">📋 复制执行指令，去粘贴给 AI</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const AUDIT_DATA = __AUDIT_DATA_JSON__;
+
+    const TIER_INFO = {
+      keep:    { label: "全局常驻", short: "常驻", color: "var(--keep)",    soft: "var(--keep-soft)",    border: "var(--keep-border)" },
+      stash:   { label: "暂存停用", short: "暂存", color: "var(--stash)",   soft: "var(--stash-soft)",   border: "var(--stash-border)" },
+      project: { label: "移入单项目", short: "项目", color: "var(--project)", soft: "var(--project-soft)", border: "var(--project-border)" },
+      delete:  { label: "卸载清理", short: "清理", color: "var(--delete)",  soft: "var(--delete-soft)",  border: "var(--delete-border)" }
+    };
+
+    const STORAGE_KEY = "skill_checkup_state_v21_" + (AUDIT_DATA.generated_at || "default");
+    const BUDGET_LIMIT = (AUDIT_DATA.budget && AUDIT_DATA.budget.always_loaded_limit) || 10000;
+    const HEALTHY_TARGET = (AUDIT_DATA.budget && AUDIT_DATA.budget.healthy_target) || 5000;
+
+    // Normalize skills into working state (unified functional domain + orthogonal diagnosis_tag)
+    const SKILLS = (AUDIT_DATA.skills || []).map((s, idx) => {
+      const defTier = s.tier === "cold" ? "stash" : (TIER_INFO[s.tier] ? s.tier : "stash");
+      return {
+        id: idx,
+        rel: s.rel,
+        topFolder: s.top_folder || s.rel.split("/")[0],
+        name: s.name || s.rel,
+        defaultTier: defTier,
+        tier: defTier,
+        domain: s.domain || s.category || "其他",
+        category: s.domain || s.category || "其他",
+        diagnosisTag: s.diagnosis_tag || "",
+        reason: s.reason || "",
+        descTokens: Number(s.desc_tokens || 0),
+        bodyTokens: Number(s.body_tokens || 0),
+        use: Number((s.usage && s.usage.total) || s.use || 0),
+        last: (s.usage && s.usage.last) || s.last || "",
+        hiddenReasons: s.hidden_disabled_reasons || [],
+        lints: s.lints || [],
+        projectTarget: s.project_target || "",
+        defaultProjectTarget: s.project_target || ""
+      };
+    });
+
+    // Disabled entries for Step 2A selective re-enable (fallback derive from skills if older schema)
+    const DISABLED_ENTRIES = (AUDIT_DATA.disabled_entries && AUDIT_DATA.disabled_entries.length)
+      ? AUDIT_DATA.disabled_entries
+      : SKILLS.filter(s => s.hiddenReasons.length > 0).map(s => ({
+          id: "auto::" + s.rel,
+          skill: s.rel,
+          name: s.name,
+          source: "config",
+          source_label: s.hiddenReasons[0] || "隐藏配置关闭",
+          config_path: "",
+          exists: true,
+          desc_tokens: s.descTokens,
+          use: s.use,
+          domain: s.domain
+        }));
+
+    const BEFORE_TOK = Number((AUDIT_DATA.metrics && AUDIT_DATA.metrics.always_loaded_tokens) || SKILLS.reduce((a, b) => a + b.descTokens, 0));
+
+    // State for fix toggles, selective re-enable, & safety options
+    const FIX_STATE = {};
+    (AUDIT_DATA.issues || []).forEach(iss => {
+      FIX_STATE[iss.id] = iss.fix_default !== false;
+    });
+    const REENABLE_STATE = {}; // entry.id -> boolean (user explicitly chose to re-enable this disabled skill!)
+    let CLEAN_ZOMBIES = true;
+    const SAFETY = { backup: true, protect_links: true, verify_report: true };
+
+    let currentStage = 1;
+    let listFilter = "all";
+    let disabledSourceFilter = "all";
+
+    function loadSavedState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return;
+        const saved = JSON.parse(raw);
+        if (saved.tiers) {
+          SKILLS.forEach(s => {
+            if (saved.tiers[s.rel] && TIER_INFO[saved.tiers[s.rel]]) s.tier = saved.tiers[s.rel];
+          });
+        }
+        if (saved.projects) {
+          SKILLS.forEach(s => {
+            if (typeof saved.projects[s.rel] === "string") s.projectTarget = saved.projects[s.rel];
+          });
+        }
+        if (saved.fixes) Object.assign(FIX_STATE, saved.fixes);
+        if (saved.reenable) Object.assign(REENABLE_STATE, saved.reenable);
+        if (typeof saved.cleanZombies === "boolean") CLEAN_ZOMBIES = saved.cleanZombies;
+        if (saved.safety) Object.assign(SAFETY, saved.safety);
+        if (saved.theme) document.documentElement.setAttribute("data-theme", saved.theme);
+      } catch (e) {}
+    }
+
+    function saveState() {
+      try {
+        const tiers = {};
+        const projects = {};
+        SKILLS.forEach(s => {
+          if (s.tier !== s.defaultTier) tiers[s.rel] = s.tier;
+          if (s.projectTarget !== s.defaultProjectTarget) projects[s.rel] = s.projectTarget;
+        });
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          tiers, projects, fixes: FIX_STATE, reenable: REENABLE_STATE,
+          cleanZombies: CLEAN_ZOMBIES, safety: SAFETY,
+          theme: document.documentElement.getAttribute("data-theme")
+        }));
+      } catch (e) {}
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(el._timer);
+      el._timer = setTimeout(() => el.classList.remove("show"), 2600);
+    }
+
+    function toggleTheme() {
+      const cur = document.documentElement.getAttribute("data-theme");
+      const next = cur === "dark" ? "light" : "dark";
+      document.documentElement.setAttribute("data-theme", next);
+      saveState();
+    }
+
+    function goStage(num) {
+      currentStage = num;
+      [1,2,3,4].forEach(n => {
+        document.getElementById(`stage-${n}`).setAttribute("data-active", String(n === num));
+      });
+      document.querySelectorAll(".step-item").forEach(btn => {
+        btn.setAttribute("data-active", String(Number(btn.dataset.stage) === num));
+      });
+      if (num === 4) renderStage4();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function jumpTier(tier) {
+      document.getElementById("q-search").value = "";
+      document.getElementById("q-cat").value = "all";
+      listFilter = tier;
+      goStage(3);
+      updateAllUI();
+    }
+
+    function jumpFilter(f) {
+      document.getElementById("q-search").value = "";
+      document.getElementById("q-cat").value = "all";
+      listFilter = f;
+      goStage(3);
+      updateAllUI();
+    }
+
+    function jumpQuery(q) {
+      document.getElementById("q-cat").value = "all";
+      listFilter = "all";
+      document.getElementById("q-search").value = q;
+      goStage(3);
+      updateAllUI();
+    }
+
+    function setListFilter(f) {
+      listFilter = f;
+      updateAllUI();
+    }
+
+    function setTier(id, tier) {
+      const s = SKILLS[id];
+      if (!s || s.tier === tier) return;
+      s.tier = tier;
+      saveState();
+      updateAllUI();
+      showToast(`已将 ${s.name} 设为「${TIER_INFO[tier].label}」`);
+    }
+
+    function setProjectTarget(id, val) {
+      SKILLS[id].projectTarget = val;
+      saveState();
+      if (currentStage === 4) renderStage4();
+    }
+
+    function toggleIssueFix(id) {
+      FIX_STATE[id] = !FIX_STATE[id];
+      saveState();
+      renderStage2();
+      updateAllUI();
+    }
+
+    function toggleSafety(key) {
+      SAFETY[key] = !SAFETY[key];
+      saveState();
+      renderStage4();
+    }
+
+    function undoSkillChange(id) {
+      SKILLS[id].tier = SKILLS[id].defaultTier;
+      SKILLS[id].projectTarget = SKILLS[id].defaultProjectTarget;
+      saveState();
+      updateAllUI();
+      showToast(`已撤销对 ${SKILLS[id].name} 的修改`);
+    }
+
+    function toggleReenable(entryId) {
+      const entry = DISABLED_ENTRIES.find(e => e.id === entryId);
+      if (!entry) return;
+      const next = !REENABLE_STATE[entryId];
+      REENABLE_STATE[entryId] = next;
+      // Sync with Step 3: re-enabling a skill promotes it to 全局常驻 (keep)
+      const matched = SKILLS.find(s => s.rel === entry.skill || s.name === entry.name || s.topFolder === entry.skill);
+      if (matched) {
+        if (next) matched.tier = "keep";
+        else if (matched.tier === "keep" && matched.defaultTier !== "keep") matched.tier = matched.defaultTier;
+      }
+      saveState();
+      renderDisabledWorkbench();
+      updateAllUI();
+      showToast(next ? `✓ 已勾选重新启用 ${entry.name}（并设为全局常驻）` : `已取消重新启用 ${entry.name}`);
+    }
+
+    function batchReenable(turnOn) {
+      const visible = getFilteredDisabledLive();
+      if (!visible.length) return;
+      visible.forEach(entry => {
+        REENABLE_STATE[entry.id] = turnOn;
+        const matched = SKILLS.find(s => s.rel === entry.skill || s.name === entry.name || s.topFolder === entry.skill);
+        if (matched) {
+          if (turnOn) matched.tier = "keep";
+          else if (matched.tier === "keep" && matched.defaultTier !== "keep") matched.tier = matched.defaultTier;
+        }
+      });
+      saveState();
+      renderDisabledWorkbench();
+      updateAllUI();
+      showToast(turnOn ? `✓ 已将当前 ${visible.length} 项全部勾选为重新启用` : `已将当前 ${visible.length} 项全部恢复为保持关闭`);
+    }
+
+    function toggleCleanZombies() {
+      CLEAN_ZOMBIES = !CLEAN_ZOMBIES;
+      saveState();
+      renderDisabledWorkbench();
+      if (currentStage === 4) renderStage4();
+    }
+
+    function setDisabledSourceFilter(src) {
+      disabledSourceFilter = src;
+      renderDisabledWorkbench();
+    }
+
+    function getFilteredDisabledLive() {
+      const q = ((document.getElementById("disabled-search") || {}).value || "").trim().toLowerCase();
+      return DISABLED_ENTRIES.filter(e => {
+        if (!e.exists) return false;
+        if (disabledSourceFilter !== "all" && e.source !== disabledSourceFilter) return false;
+        if (q && !(e.skill.toLowerCase().includes(q) || e.name.toLowerCase().includes(q) || (e.domain || "").toLowerCase().includes(q))) return false;
+        return true;
+      });
+    }
+
+    function resetAllChanges() {
+      SKILLS.forEach(s => {
+        s.tier = s.defaultTier;
+        s.projectTarget = s.defaultProjectTarget;
+      });
+      (AUDIT_DATA.issues || []).forEach(iss => {
+        FIX_STATE[iss.id] = iss.fix_default !== false;
+      });
+      Object.keys(REENABLE_STATE).forEach(k => { delete REENABLE_STATE[k]; });
+      CLEAN_ZOMBIES = true;
+      saveState();
+      renderStage2();
+      updateAllUI();
+      showToast("已恢复到初始推荐方案");
+    }
+
+    function applyPreset(mode) {
+      if (mode === "recommended") {
+        SKILLS.forEach(s => { s.tier = s.defaultTier; });
+        showToast("已切换至「推荐平衡方案」");
+      } else if (mode === "minimal") {
+        const sorted = [...SKILLS].filter(s => s.use > 0 && !s.lints.includes("node-modules-pollution")).sort((a,b) => b.use - a.use);
+        const topSet = new Set(sorted.slice(0, 12).map(s => s.rel));
+        SKILLS.forEach(s => {
+          if (topSet.has(s.rel)) s.tier = "keep";
+          else if (s.defaultTier === "keep") s.tier = "stash";
+          else s.tier = s.defaultTier;
+        });
+        showToast("已切换至「极简模式（仅留高频 Top 12）」");
+      } else if (mode === "conservative") {
+        SKILLS.forEach(s => {
+          if (s.use > 0 && !s.lints.includes("node-modules-pollution") && s.topFolder !== ".system") s.tier = "keep";
+          else s.tier = s.defaultTier;
+        });
+        showToast("已切换至「保守模式（历史用过的全常驻）」");
+      }
+      saveState();
+      updateAllUI();
+    }
+
+    function batchApply(tier) {
+      const visible = getFilteredSkills();
+      if (!visible.length) return;
+      visible.forEach(s => { s.tier = tier; });
+      saveState();
+      updateAllUI();
+      showToast(`已将当前筛选的 ${visible.length} 项批量设为「${TIER_INFO[tier].label}」`);
+    }
+
+    function getFilteredSkills() {
+      const q = (document.getElementById("q-search").value || "").trim().toLowerCase();
+      const cat = document.getElementById("q-cat").value;
+      const sort = document.getElementById("q-sort").value;
+
+      let arr = SKILLS.filter(s => {
+        if (listFilter === "keep" && s.tier !== "keep") return false;
+        if (listFilter === "stash" && s.tier !== "stash") return false;
+        if (listFilter === "project" && s.tier !== "project") return false;
+        if (listFilter === "delete" && s.tier !== "delete") return false;
+        if (listFilter === "used" && s.use === 0) return false;
+        if (listFilter === "hidden_off" && s.hiddenReasons.length === 0) return false;
+        if (listFilter === "modified" && s.tier === s.defaultTier) return false;
+        if (cat !== "all" && s.category !== cat) return false;
+        if (q && !(
+          s.rel.toLowerCase().includes(q) ||
+          s.name.toLowerCase().includes(q) ||
+          s.category.toLowerCase().includes(q) ||
+          s.reason.toLowerCase().includes(q)
+        )) return false;
+        return true;
+      });
+
+      const order = { keep: 0, stash: 1, project: 2, delete: 3 };
+      if (sort === "tier") arr.sort((a,b) => order[a.tier] - order[b.tier] || b.use - a.use || b.descTokens - a.descTokens);
+      else if (sort === "tokens") arr.sort((a,b) => b.descTokens - a.descTokens);
+      else if (sort === "use") arr.sort((a,b) => b.use - a.use || b.descTokens - a.descTokens);
+      else arr.sort((a,b) => a.rel.localeCompare(b.rel));
+      return arr;
+    }
+
+    function renderStaticStage1() {
+      const m = AUDIT_DATA.metrics || {};
+      const mach = AUDIT_DATA.machine || {};
+      const sess = m.sessions_scanned || {};
+      const totalSess = (sess.antigravity || 0) + (sess.claude || 0) + (sess.codex || 0);
+
+      document.getElementById("source-mode-badge").textContent =
+        mach.source_mode === "skillshare" ? "Skillshare 统一管理模式" : "多工具直扫模式";
+      document.getElementById("scan-meta-line").textContent =
+        `扫描时间 ${AUDIT_DATA.generated_at || "-"} · 共 ${SKILLS.length} 个用户级 Skill · 分析 ${totalSess} 次历史会话`;
+
+      const zeroPct = SKILLS.length ? ((m.zero_use_skills / SKILLS.length) * 100).toFixed(1) : "0";
+      const ratio = (BEFORE_TOK / BUDGET_LIMIT).toFixed(2);
+      const isOver = BEFORE_TOK > BUDGET_LIMIT;
+
+      document.getElementById("kpi-grid").innerHTML = `
+        <div class="kpi-card">
+          <div class="kpi-label">当前用户级 Skill 总量</div>
+          <div class="kpi-val">${SKILLS.length}</div>
+          <div class="kpi-note">当前工作区另含 ${m.workspace_skills_count || 0} 个项目专属 Skill</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">体检前常驻上下文</div>
+          <div class="kpi-val" style="color:${isOver ? "var(--delete)" : "var(--keep)"};">${BEFORE_TOK.toLocaleString()}</div>
+          <div class="kpi-note">${isOver ? `超出 10K 警戒线 ${ratio} 倍` : "处于 10K 安全预算内"}</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">历史零使用占比</div>
+          <div class="kpi-val" style="color:${Number(zeroPct) > 50 ? "var(--project)" : "var(--keep)"};">${zeroPct}%</div>
+          <div class="kpi-note">${m.zero_use_skills || 0} 个从未调用 · 仅 ${m.used_skills || 0} 个实际用过</div>
+        </div>
+        <div class="kpi-card click-row" style="padding:16px 18px;gap:0;" onclick="goStage(2)">
+          <div class="kpi-label">发现配置/隐藏关闭问题</div>
+          <div class="kpi-val" style="display:flex;align-items:center;justify-content:space-between;color:${(AUDIT_DATA.issues||[]).length ? "var(--delete)" : "var(--keep)"};">
+            <span>${(AUDIT_DATA.issues||[]).length}</span>
+            <span class="click-cta">查看诊断 →</span>
+          </div>
+          <div class="kpi-note">${m.hidden_disabled_count || 0} 个 Skill 被后台配置隐藏关闭</div>
+        </div>
+      `;
+
+      // Bloat list
+      const bloats = AUDIT_DATA.bloat_groups || [];
+      const bEl = document.getElementById("bloat-list");
+      if (!bloats.length) {
+        bEl.innerHTML = `<div style="padding:18px;border-radius:10px;background:var(--keep-soft);color:var(--keep);font-size:13px;font-weight:600;">✓ 未检测到明显的嵌套套件或全家桶膨胀源，你的 Skill 结构非常干净！</div>`;
+      } else {
+        const maxT = Math.max(...bloats.map(b => b.tokens || 1));
+        bEl.innerHTML = bloats.map(b => {
+          const w = Math.max(8, Math.round(((b.tokens || 0) / maxT) * 100));
+          return `
+            <div class="click-row" onclick="jumpQuery('${escapeAttr(b.query || "")}')">
+              <div class="click-row-top">
+                <strong style="font-size:13px;">${escapeHtml(b.title)}</strong>
+                <span class="click-cta">筛选这 ${b.count} 项 →</span>
+              </div>
+              <div class="progress-track">
+                <div class="progress-fill" style="width:${w}%;background:var(--delete);"></div>
+              </div>
+              <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--ink-secondary);gap:8px;flex-wrap:wrap;">
+                <span>${escapeHtml(b.note || "")}</span>
+                <span class="mono" style="color:var(--delete);font-weight:700;">~${(b.tokens||0).toLocaleString()} tok · 用过 ${b.used || 0} 个</span>
+              </div>
+            </div>`;
+        }).join("");
+      }
+
+      // Top 10 used
+      document.getElementById("sessions-subtitle").textContent =
+        `已扫描 Antigravity ${sess.antigravity||0} + Claude ${sess.claude||0} + Codex ${sess.codex||0} 次会话`;
+      const topUsed = [...SKILLS].filter(s => s.use > 0 && !s.lints.includes("node-modules-pollution")).sort((a,b) => b.use - a.use).slice(0, 10);
+      const tEl = document.getElementById("top-used-box");
+      if (!topUsed.length) {
+        tEl.innerHTML = `<div style="padding:14px;color:var(--ink-muted);font-size:12.5px;">未在本地历史日志中检测到明确的 Skill 调用记录（可能是新环境或使用其他 Agent 客户端）。</div>`;
+      } else {
+        const maxU = topUsed[0].use || 1;
+        tEl.innerHTML = topUsed.map(s => {
+          const w = Math.max(12, Math.round((s.use / maxU) * 100));
+          return `
+            <div class="click-row" style="padding:9px 12px;gap:5px;" onclick="jumpQuery('${escapeAttr(s.rel)}')">
+              <div class="click-row-top">
+                <span class="mono" style="font-size:12.5px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${escapeHtml(s.name)}</span>
+                <span class="mono" style="font-size:12px;font-weight:700;color:var(--keep);white-space:nowrap;">${s.use} 次 →</span>
+              </div>
+              <div class="progress-track">
+                <div class="progress-fill" style="width:${w}%;background:var(--keep);"></div>
+              </div>
+            </div>`;
+        }).join("");
+      }
+
+      // Conflicts
+      const conflicts = AUDIT_DATA.conflicts || [];
+      if (conflicts.length) {
+        document.getElementById("conflicts-card").style.display = "";
+        document.getElementById("conflicts-grid").innerHTML = conflicts.map(c => `
+          <div class="click-row" onclick="jumpQuery('${escapeAttr(c.query || "")}')">
+            <div class="click-row-top">
+              <strong style="font-size:13.5px;">${escapeHtml(c.domain)}</strong>
+              <span class="chip chip-danger">${escapeHtml(c.count)}</span>
+            </div>
+            <div style="font-size:12px;"><strong style="color:var(--keep);">建议主力：</strong><span class="mono">${escapeHtml(c.winner)}</span></div>
+            <div style="font-size:12px;color:var(--ink-secondary);"><strong style="color:var(--delete);">建议收拢：</strong>${escapeHtml(c.losers)}</div>
+            <div style="font-size:12px;font-weight:600;color:var(--brand);margin-top:2px;">点击去工作台核对 →</div>
+          </div>
+        `).join("");
+      }
+
+      // Populate category dropdown
+      const cats = [...new Set(SKILLS.map(s => s.category))].sort();
+      const sel = document.getElementById("q-cat");
+      cats.forEach(c => {
+        const opt = document.createElement("option");
+        opt.value = c;
+        opt.textContent = `${c} (${SKILLS.filter(x => x.category === c).length})`;
+        sel.appendChild(opt);
+      });
+    }
+
+    function renderDisabledWorkbench() {
+      const liveAll = DISABLED_ENTRIES.filter(e => e.exists);
+      const zombies = DISABLED_ENTRIES.filter(e => !e.exists);
+      const chosenCnt = liveAll.filter(e => REENABLE_STATE[e.id]).length;
+
+      const subEl = document.getElementById("disabled-workbench-sub");
+      const batchEl = document.getElementById("disabled-batch-btns");
+      const tbEl = document.getElementById("disabled-toolbar");
+      const listEl = document.getElementById("disabled-live-list");
+      const zomEl = document.getElementById("disabled-zombies-box");
+
+      if (!liveAll.length && !zombies.length) {
+        subEl.textContent = "目前没有任何被后台配置或 .skillignore 关闭的 Skill。";
+        batchEl.style.display = "none";
+        tbEl.style.display = "none";
+        listEl.innerHTML = `<div style="padding:16px;border-radius:10px;background:var(--keep-soft);color:var(--keep);font-size:13px;font-weight:600;">✓ 你的所有 Skill 均处于正常启用状态，没有任何被偷偷关闭的项目。</div>`;
+        zomEl.innerHTML = "";
+        return;
+      }
+
+      batchEl.style.display = liveAll.length ? "flex" : "none";
+      tbEl.style.display = liveAll.length ? "flex" : "none";
+      subEl.textContent = `当前有 ${liveAll.length} 个在库 Skill 处于被关闭/暂存状态（已勾选重新启用 ${chosenCnt} 个）${zombies.length ? `；另发现 ${zombies.length} 条已删技能的僵尸配置残留` : ""}。`;
+
+      // Source pills
+      const srcCounts = {};
+      const srcNames = {};
+      liveAll.forEach(e => {
+        srcCounts[e.source] = (srcCounts[e.source] || 0) + 1;
+        srcNames[e.source] = e.source_label;
+      });
+      const pills = [{ key: "all", label: `全部被关 (${liveAll.length})` }];
+      Object.keys(srcCounts).forEach(k => pills.push({ key: k, label: `${srcNames[k]} (${srcCounts[k]})` }));
+      document.getElementById("disabled-source-pills").innerHTML = pills.map(p =>
+        `<button class="pill" data-active="${disabledSourceFilter === p.key}" onclick="setDisabledSourceFilter('${escapeAttr(p.key)}')">${escapeHtml(p.label)}</button>`
+      ).join("");
+
+      const filtered = getFilteredDisabledLive();
+      if (!liveAll.length) {
+        listEl.innerHTML = `<div style="padding:14px;border-radius:10px;background:var(--keep-soft);color:var(--keep);font-size:13px;font-weight:600;">✓ 当前在库 Skill 中没有被隐藏关闭的项。</div>`;
+      } else if (!filtered.length) {
+        listEl.innerHTML = `<div style="padding:18px;text-align:center;color:var(--ink-muted);font-size:13px;">没有匹配的被关闭 Skill。</div>`;
+      } else {
+        listEl.innerHTML = filtered.map(e => {
+          const on = !!REENABLE_STATE[e.id];
+          const useHtml = e.use > 0
+            ? `<span class="chip chip-used">历史用过 ${e.use} 次</span>`
+            : `<span class="chip chip-neutral">0 次使用</span>`;
+          const domHtml = e.domain ? `<span class="chip chip-domain">${escapeHtml(e.domain)}</span>` : "";
+          return `
+            <div class="disabled-row" data-reenable="${on}">
+              <div style="min-width:0;flex:1;">
+                <div style="display:flex;align-items:center;gap:7px;flex-wrap:wrap;">
+                  <span class="skill-name" style="font-size:13px;">${escapeHtml(e.skill)}</span>
+                  ${domHtml}
+                  <span class="chip chip-neutral mono">${e.desc_tokens || 0} tok</span>
+                  ${useHtml}
+                </div>
+                <div style="font-size:12px;color:var(--ink-muted);margin-top:3px;">
+                  关闭来源：<strong>${escapeHtml(e.source_label)}</strong>${e.config_path ? ` · <span class="mono">${escapeHtml(e.config_path)}</span>` : ""}
+                </div>
+              </div>
+              <button class="reenable-btn" data-on="${on}" onclick="toggleReenable('${escapeAttr(e.id)}')">
+                <span>${on ? "✓ 已选：重新启用" : "保持关闭 · 点此启用"}</span>
+              </button>
+            </div>`;
+        }).join("");
+      }
+
+      if (zombies.length) {
+        zomEl.innerHTML = `
+          <div class="fix-toggle-bar" onclick="toggleCleanZombies()" style="background:var(--bg);border-style:dashed;">
+            <div>
+              <div style="font-size:12.5px;font-weight:700;color:${CLEAN_ZOMBIES ? "var(--brand)" : "var(--ink-secondary)"};">
+                ${CLEAN_ZOMBIES ? "✓ 已勾选：" : ""}顺手清理 ${zombies.length} 条「已卸载 Skill 的僵尸关闭记录」
+              </div>
+              <div style="font-size:12px;color:var(--ink-muted);margin-top:2px;">
+                这些 Skill 早已不在你电脑里，但配置文件里还留着它们的关闭记录（如：${zombies.slice(0, 6).map(z => escapeHtml(z.name)).join("、")}${zombies.length > 6 ? " 等" : ""}）。清理它们不会恢复已删文件，只让配置干净。
+              </div>
+            </div>
+            <div class="switch" data-on="${CLEAN_ZOMBIES}"></div>
+          </div>`;
+      } else {
+        zomEl.innerHTML = "";
+      }
+    }
+
+    function renderStage2() {
+      renderDisabledWorkbench();
+
+      const issues = AUDIT_DATA.issues || [];
+      const liveDisabledCnt = DISABLED_ENTRIES.filter(e => e.exists).length;
+      const badge = document.getElementById("nav-issues-badge");
+      const totalBadge = issues.length + (liveDisabledCnt > 0 ? 1 : 0);
+      badge.textContent = issues.length || liveDisabledCnt;
+      badge.style.display = totalBadge ? "" : "none";
+
+      const list = document.getElementById("issues-list");
+      if (!issues.length) {
+        list.innerHTML = `<div style="padding:16px;border-radius:10px;background:var(--keep-soft);color:var(--keep);font-size:13px;font-weight:600;">✓ 所有 AI 工具的同步路径与配置均正常，没有发现路径错位或重复加载问题。</div>`;
+      } else {
+        list.innerHTML = issues.map(iss => {
+          const on = !!FIX_STATE[iss.id];
+          const sevText = iss.severity === "critical" ? "高优先级" : iss.severity === "warning" ? "建议修复" : "可选提示";
+          const whatHtml = iss.what_changes
+            ? `<div class="what-changes">修完后会怎样：${escapeHtml(iss.what_changes)}</div>` : "";
+          return `
+            <div class="issue-card ${iss.severity || "info"}">
+              <div class="issue-top">
+                <div>
+                  <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:4px;">
+                    <span class="sev-chip ${iss.severity || "info"}">${sevText}</span>
+                    <span class="chip chip-neutral">${escapeHtml(iss.tool || "")}</span>
+                  </div>
+                  <h3 style="margin:0;font-size:14.5px;font-weight:700;">${escapeHtml(iss.title)}</h3>
+                </div>
+              </div>
+              <p style="margin:0;font-size:13px;color:var(--ink-secondary);">${escapeHtml(iss.summary || "")}</p>
+              ${whatHtml}
+              <div style="font-size:11.5px;color:var(--ink-muted);font-family:var(--font-mono);word-break:break-all;">涉及配置：${escapeHtml(iss.path || "")}</div>
+              <div class="fix-toggle-bar" onclick="toggleIssueFix('${escapeAttr(iss.id)}')">
+                <div>
+                  <div style="font-size:12.5px;font-weight:700;color:${on ? "var(--brand)" : "var(--ink-secondary)"};">${on ? "✓ 已纳入 AI 自动修复清单" : "暂不修复此项（点击右侧开关开启）"}</div>
+                  <div style="font-size:12px;color:var(--ink-secondary);margin-top:2px;">${escapeHtml(iss.fix_label || "")}</div>
+                </div>
+                <div class="switch" data-on="${on}"></div>
+              </div>
+            </div>`;
+        }).join("");
+      }
+
+      // Tools panorama
+      const tools = AUDIT_DATA.tools_overview || [];
+      document.getElementById("tools-grid").innerHTML = tools.map(t => `
+        <div class="tool-tile">
+          <div style="font-size:13px;font-weight:700;">${escapeHtml(t.label)}</div>
+          <div class="mono" style="font-size:11px;color:var(--ink-muted);margin:3px 0 8px;word-break:break-all;">${escapeHtml(t.path)}</div>
+          <div style="display:flex;gap:8px;font-size:12px;">
+            <span class="chip chip-neutral">共 ${t.total}</span>
+            <span class="chip chip-neutral">软链 ${t.linked}</span>
+            <span class="chip chip-neutral">实体 ${t.local}</span>
+          </div>
+        </div>
+      `).join("") || `<div style="font-size:13px;color:var(--ink-muted);">未发现已安装的全局工具目录。</div>`;
+
+      // Workspace skills
+      const ws = AUDIT_DATA.workspace_skills || [];
+      const wsBox = document.getElementById("ws-skills-box");
+      if (ws.length) {
+        wsBox.innerHTML = `
+          <div style="padding:14px 16px;border-radius:10px;background:var(--project-soft);border:1px solid var(--project-border);">
+            <div style="font-size:13px;font-weight:700;color:var(--project);margin-bottom:6px;">当前工作区已隔离的项目级 Skill（${ws.length} 个 · 仅在当前项目生效，绝不污染全局）</div>
+            <div style="display:flex;flex-wrap:wrap;gap:6px;">
+              ${ws.map(w => `<span class="chip" style="background:var(--bg-elevated);border:1px solid var(--project-border);color:var(--ink);">${escapeHtml(w.name)} <span class="mono" style="color:var(--ink-muted);">${w.desc_tokens}t</span></span>`).join("")}
+            </div>
+          </div>`;
+      } else {
+        wsBox.innerHTML = "";
+      }
+    }
+
+    function renderSkillList() {
+      const arr = getFilteredSkills();
+      document.getElementById("list-showing").textContent = `当前显示 ${arr.length} / ${SKILLS.length} 个 Skill`;
+      const box = document.getElementById("skill-list");
+      if (!arr.length) {
+        box.innerHTML = `<div class="card" style="text-align:center;color:var(--ink-muted);padding:36px;">没有符合条件的 Skill，试试清空搜索词或切换上方筛选标签。</div>`;
+        return;
+      }
+
+      box.innerHTML = arr.map(s => {
+        const mod = s.tier !== s.defaultTier;
+        const tokClass = s.descTokens >= 250 ? "chip-danger" : s.descTokens >= 150 ? "chip-warn" : "chip-neutral";
+        const diagChip = s.diagnosisTag
+          ? `<span class="chip chip-neutral">${escapeHtml(s.diagnosisTag)}</span>` : "";
+        const reenMatch = DISABLED_ENTRIES.find(e => e.exists && (e.skill === s.rel || e.name === s.name) && REENABLE_STATE[e.id]);
+        const hiddenChip = reenMatch
+          ? `<span class="chip chip-used" style="cursor:pointer;" onclick="goStage(2)">✓ 已选重新启用</span>`
+          : (s.hiddenReasons.length
+              ? `<span class="chip chip-warn" style="cursor:pointer;" onclick="goStage(2)" title="${escapeAttr(s.hiddenReasons.join(' ; '))}">⚠ 被配置关闭（去第2步恢复 →）</span>` : "");
+        const useChip = s.use > 0
+          ? `<span class="chip chip-used">实测用过 ${s.use} 次${s.last ? " · " + s.last : ""}</span>`
+          : `<span class="chip chip-neutral">0 次使用</span>`;
+        const modChip = mod ? `<span class="chip chip-mod">已手动调整</span>` : "";
+
+        const projInput = s.tier === "project" ? `
+          <div class="proj-path-box">
+            <span style="font-weight:600;color:var(--project);">目标项目文件夹：</span>
+            <input type="text" value="${escapeAttr(s.projectTarget)}" placeholder="例如：D:\\我的项目 或 ~/projects/my-app（留空则由 AI 推荐/询问）"
+                   oninput="setProjectTarget(${s.id}, this.value)" />
+          </div>` : "";
+
+        const segBtns = ["keep", "stash", "project", "delete"].map(t => {
+          const active = s.tier === t;
+          return `<button class="seg-btn" data-tier="${t}" data-active="${active}" onclick="setTier(${s.id}, '${t}')">${active ? "✓ " : ""}${TIER_INFO[t].label}</button>`;
+        }).join("");
+
+        return `
+          <div class="skill-row" data-modified="${mod}">
+            <div>
+              <div class="skill-head">
+                <span class="skill-name">${escapeHtml(s.rel)}</span>
+                <span class="chip chip-domain">${escapeHtml(s.domain)}</span>
+                <span class="chip ${tokClass} mono">${s.descTokens} tok</span>
+                ${useChip}
+                ${diagChip}
+                ${hiddenChip}
+                ${modChip}
+              </div>
+              <div class="skill-reason">${escapeHtml(s.reason)}</div>
+              ${projInput}
+            </div>
+            <div class="seg-control" role="group" aria-label="处置方式">${segBtns}</div>
+          </div>`;
+      }).join("");
+    }
+
+    function renderStage4() {
+      ["backup", "protect_links", "verify_report"].forEach(k => {
+        const el = document.getElementById(`sw-${k}`);
+        if (el) el.setAttribute("data-on", String(!!SAFETY[k]));
+      });
+
+      const changedSkills = SKILLS.filter(s => s.tier !== s.defaultTier || s.projectTarget !== s.defaultProjectTarget);
+      const enabledFixes = (AUDIT_DATA.issues || []).filter(i => FIX_STATE[i.id]);
+      const reenabledList = DISABLED_ENTRIES.filter(e => e.exists && REENABLE_STATE[e.id]);
+      const zombieList = DISABLED_ENTRIES.filter(e => !e.exists);
+
+      document.getElementById("ledger-subtitle").textContent =
+        `已记录 ${reenabledList.length} 项重新启用 + ${changedSkills.length} 项去留微调 + ${enabledFixes.length} 项配置自动修复（刷新页面不会丢失）`;
+
+      const ledgerEl = document.getElementById("ledger-list");
+      const rows = [];
+      reenabledList.forEach(e => {
+        rows.push(`
+          <div class="ledger-row">
+            <div><span class="chip chip-used">重新启用</span> <code style="margin:0 6px;font-weight:700;">${escapeHtml(e.skill)}</code> <span style="color:var(--ink-muted);">解除 ${escapeHtml(e.source_label)} 的关闭状态</span></div>
+            <button class="btn btn-sm btn-ghost" onclick="toggleReenable('${escapeAttr(e.id)}')">撤销</button>
+          </div>`);
+      });
+      enabledFixes.forEach(f => {
+        rows.push(`
+          <div class="ledger-row">
+            <div><span class="chip chip-warn">配置修复</span> <strong style="margin-left:6px;">${escapeHtml(f.fix_label || f.title)}</strong></div>
+            <button class="btn btn-sm btn-ghost" onclick="toggleIssueFix('${escapeAttr(f.id)}')">取消</button>
+          </div>`);
+      });
+      if (zombieList.length && CLEAN_ZOMBIES) {
+        rows.push(`
+          <div class="ledger-row">
+            <div><span class="chip chip-warn">清理僵尸</span> <strong style="margin-left:6px;">清理 ${zombieList.length} 条已删 Skill 的残留关闭记录</strong></div>
+            <button class="btn btn-sm btn-ghost" onclick="toggleCleanZombies()">取消</button>
+          </div>`);
+      }
+      changedSkills.forEach(s => {
+        rows.push(`
+          <div class="ledger-row">
+            <div>
+              <span class="chip chip-mod">手动微调</span>
+              <code style="margin:0 6px;font-weight:700;">${escapeHtml(s.rel)}</code>
+              <span style="color:var(--ink-muted);">${TIER_INFO[s.defaultTier].label}</span>
+              <strong style="margin:0 4px;">→</strong>
+              <strong style="color:${TIER_INFO[s.tier].color};">${TIER_INFO[s.tier].label}</strong>
+              ${s.tier === "project" && s.projectTarget ? `<span class="mono" style="margin-left:6px;color:var(--project);">(${escapeHtml(s.projectTarget)})</span>` : ""}
+            </div>
+            <button class="btn btn-sm btn-ghost" onclick="undoSkillChange(${s.id})">撤销</button>
+          </div>`);
+      });
+      if (!rows.length) {
+        rows.push(`<div class="ledger-row" style="color:var(--ink-secondary);">你当前采用的是完整的 AI 推荐平衡方案（尚未手动微调单项，也可以直接复制下方指令让 AI 执行）。</div>`);
+      }
+      ledgerEl.innerHTML = rows.join("");
+
+      document.getElementById("agent-prompt-box").value = buildAgentPrompt(changedSkills, enabledFixes, reenabledList, zombieList);
+    }
+
+    function buildAgentPrompt(changedSkills, enabledFixes, reenabledList, zombieList) {
+      const byTier = { keep: [], stash: [], project: [], delete: [] };
+      SKILLS.forEach(s => byTier[s.tier].push(s));
+      const keepTok = byTier.keep.reduce((a, b) => a + b.descTokens, 0);
+      const savedPct = BEFORE_TOK ? (100 * (1 - keepTok / BEFORE_TOK)).toFixed(1) : "0";
+
+      const protectedTops = new Set([...byTier.keep, ...byTier.stash, ...byTier.project].map(s => s.topFolder));
+      const delTopFolders = new Set();
+      const nestedCleanups = [];
+      byTier.delete.forEach(s => {
+        if (s.rel.includes("/examples/")) nestedCleanups.push(`${s.topFolder}/examples 目录下的冗余示例`);
+        else if (s.rel.includes("/node_modules/")) nestedCleanups.push(`${s.topFolder}/node_modules 目录污染`);
+        else if (s.topFolder === ".system") nestedCleanups.push("源目录中重复的 .system 文件夹");
+        else if (!protectedTops.has(s.topFolder)) delTopFolders.add(s.topFolder);
+        else nestedCleanups.push(s.rel);
+      });
+
+      const lines = [];
+      lines.push("请帮我执行以下本机 Skill 体检后的最终整理与配置修复方案（请直接使用你具备的工具安全代我执行，无需让我手动敲命令）：");
+      lines.push("");
+      lines.push(`### 目标概览`);
+      lines.push(`- 预计将全局常驻上下文从 ~${BEFORE_TOK.toLocaleString()} tokens 调整为 ~${keepTok.toLocaleString()} tokens（变化 ${savedPct >= 0 ? "-" + savedPct : "+" + Math.abs(savedPct)}%）`);
+      lines.push(`- 最终结构：全局常驻 ${byTier.keep.length} 个｜暂存停用（0 Token 占用）${byTier.stash.length} 个｜移入单项目 ${byTier.project.length} 个｜卸载清理 ${byTier.delete.length} 项`);
+      lines.push("");
+
+      lines.push("### 1. 安全前提");
+      if (SAFETY.backup) lines.push("- 执行任何删除或配置修改前，请先做全量快照备份（如 `skillshare backup` 及相关配置文件 `.bak` 备份）。");
+      if (SAFETY.protect_links) lines.push("- 同步与清理过程中，务必保留并保护第三方工具自带的外部目录软链/联接（如 ego-browser 等），如被覆盖请立即恢复。");
+      if (SAFETY.verify_report) lines.push("- 全部完成后，请执行同步与上下文分析，并给我一份「改造前后对比验收表」。");
+      lines.push("");
+
+      if (reenabledList && reenabledList.length) {
+        lines.push(`### 2. 重新启用以下被配置关闭的 Skill（共 ${reenabledList.length} 个，请逐项解除关闭）`);
+        reenabledList.forEach(e => {
+          lines.push(`- ${e.skill}：解除「${e.source_label}」中的关闭状态${e.config_path ? `（配置：${e.config_path}）` : ""}，并纳入全局常驻`);
+        });
+        lines.push("");
+      }
+
+      lines.push(`### 3. 保留为「全局常驻」的 Skill（共 ${byTier.keep.length} 个）`);
+      lines.push(byTier.keep.map(s => s.rel).join("、") || "（无）");
+      lines.push("");
+
+      lines.push(`### 4. 设为「暂存停用」的 Skill（保留文件、平时 0 Token 占用，共 ${byTier.stash.length} 个）`);
+      if (byTier.stash.length) {
+        lines.push("请将以下 Skill 加入 `.skillignore`（或对应停用配置），保留源文件但不同步到常驻上下文，后续需要时可随时重新启用：");
+        lines.push(byTier.stash.map(s => s.rel).join("、"));
+      } else {
+        lines.push("（无）");
+      }
+      lines.push("");
+
+      lines.push(`### 5. 「移入单项目」的 Skill（共 ${byTier.project.length} 个）`);
+      if (byTier.project.length) {
+        lines.push("请先将以下 Skill 复制到对应项目的 `.agents/skills/` 目录并验证存在 `SKILL.md`，再从全局库移除：");
+        byTier.project.forEach(s => {
+          const dest = s.projectTarget ? ` → 目标项目：${s.projectTarget}` : " → （请根据我的项目目录归位或向我确认目标路径）";
+          lines.push(`- ${s.rel}${dest}`);
+        });
+      } else {
+        lines.push("（无）");
+      }
+      lines.push("");
+
+      lines.push(`### 6. 「卸载清理」的冗余 Skill（共 ${byTier.delete.length} 项，请优先移入回收站以支持反悔）`);
+      const uniqNested = [...new Set(nestedCleanups)];
+      if (uniqNested.length) lines.push(`- 先清理以下嵌套目录污染：${uniqNested.join("；")}`);
+      const delSorted = [...delTopFolders].sort();
+      if (delSorted.length) lines.push(`- 卸载以下 ${delSorted.length} 个顶层冗余包：${delSorted.join("、")}`);
+      else if (!uniqNested.length) lines.push("（无）");
+      lines.push("");
+
+      if (enabledFixes.length || (zombieList && zombieList.length && CLEAN_ZOMBIES)) {
+        lines.push(`### 7. 一并修复以下隐藏配置与路径问题`);
+        enabledFixes.forEach((f, idx) => {
+          lines.push(`${idx + 1}. [${f.tool}] ${f.fix_label || f.title}（涉及：${f.path}）`);
+        });
+        if (zombieList && zombieList.length && CLEAN_ZOMBIES) {
+          lines.push(`- 同时清理 ${zombieList.length} 条已卸载 Skill 的僵尸关闭记录，保持配置文件干净。`);
+        }
+        lines.push("");
+      }
+
+      if (changedSkills.length) {
+        lines.push(`### 附：我在网页中特别手动调整过的 ${changedSkills.length} 项（请严格以我的选择为准）`);
+        changedSkills.forEach(s => {
+          lines.push(`- ${s.rel}：改为「${TIER_INFO[s.tier].label}」${s.tier === "project" && s.projectTarget ? `（目标：${s.projectTarget}）` : ""}`);
+        });
+      }
+
+      return lines.join("\n");
+    }
+
+    function copyAgentPrompt() {
+      const txt = document.getElementById("agent-prompt-box").value;
+      const done = () => showToast("✓ 已复制执行指令！现在直接粘贴到你的 AI 对话框发送即可");
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(txt).then(done).catch(() => fallbackCopy(txt, done));
+      } else {
+        fallbackCopy(txt, done);
+      }
+    }
+
+    function fallbackCopy(txt, cb) {
+      const ta = document.getElementById("agent-prompt-box");
+      ta.focus(); ta.select();
+      try { document.execCommand("copy"); cb(); } catch (e) { showToast("请手动全选文本框复制"); }
+    }
+
+    function downloadDecisionJson() {
+      const out = {
+        generated_at: new Date().toISOString(),
+        summary: {
+          before_tokens: BEFORE_TOK,
+          after_tokens: SKILLS.filter(s => s.tier === "keep").reduce((a,b) => a + b.descTokens, 0),
+          counts: {
+            keep: SKILLS.filter(s => s.tier === "keep").length,
+            stash: SKILLS.filter(s => s.tier === "stash").length,
+            project: SKILLS.filter(s => s.tier === "project").length,
+            delete: SKILLS.filter(s => s.tier === "delete").length
+          }
+        },
+        fixes: FIX_STATE,
+        safety: SAFETY,
+        skills: SKILLS.map(s => ({
+          rel: s.rel, tier: s.tier, defaultTier: s.defaultTier,
+          projectTarget: s.projectTarget, descTokens: s.descTokens
+        }))
+      };
+      const blob = new Blob([JSON.stringify(out, null, 2)], { type: "application/json;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url; a.download = "skill-checkup-decisions.json";
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast("已导出 skill-checkup-decisions.json");
+    }
+
+    function updateAllUI() {
+      const counts = { keep: 0, stash: 0, project: 0, delete: 0 };
+      let keepTok = 0;
+      let modCount = 0;
+      SKILLS.forEach(s => {
+        counts[s.tier]++;
+        if (s.tier === "keep") keepTok += s.descTokens;
+        if (s.tier !== s.defaultTier || s.projectTarget !== s.defaultProjectTarget) modCount++;
+      });
+
+      // Update Rail & Glossary counters
+      ["keep","stash","project","delete"].forEach(t => {
+        document.getElementById(`rail-${t}`).textContent = counts[t];
+        const g = document.getElementById(`g-${t}`);
+        if (g) g.textContent = `${counts[t]} 个`;
+      });
+
+      // Update Telemetry Gauge SVG (arc length ~ 276.46)
+      const pctOfLimit = keepTok / BUDGET_LIMIT;
+      const clamped = Math.min(1, pctOfLimit);
+      const offset = 276.46 * (1 - clamped);
+      const isHealthy = keepTok <= HEALTHY_TARGET;
+      const isOk = keepTok <= BUDGET_LIMIT;
+      const gaugeColor = isHealthy ? "var(--keep)" : isOk ? "var(--project)" : "var(--delete)";
+      const gaugeSoft = isHealthy ? "var(--keep-soft)" : isOk ? "var(--project-soft)" : "var(--delete-soft)";
+
+      const arc = document.getElementById("gauge-arc");
+      arc.setAttribute("stroke-dashoffset", offset.toFixed(1));
+      arc.setAttribute("stroke", gaugeColor);
+
+      const gTok = document.getElementById("gauge-tok");
+      gTok.textContent = keepTok.toLocaleString();
+      gTok.style.color = gaugeColor;
+      document.getElementById("gauge-pct").textContent = `预计常驻 tok (${Math.round(pctOfLimit * 100)}% / 10K)`;
+
+      const gStat = document.getElementById("gauge-status");
+      gStat.textContent = isHealthy ? "● 黄金健康区 (<5K)" : isOk ? "▲ 预算内但偏高" : "✕ 超出 10K 上限";
+      gStat.style.color = gaugeColor;
+      gStat.style.background = gaugeSoft;
+
+      document.getElementById("before-tok-val").textContent = BEFORE_TOK.toLocaleString();
+      const delta = BEFORE_TOK - keepTok;
+      const deltaPct = BEFORE_TOK ? Math.round((delta / BEFORE_TOK) * 100) : 0;
+      const dEl = document.getElementById("delta-tok-val");
+      dEl.textContent = delta >= 0 ? `↓ 省 ${deltaPct}%` : `↑ 增 ${Math.abs(deltaPct)}%`;
+      dEl.style.color = delta >= 0 ? "var(--keep)" : "var(--delete)";
+
+      // Stacked proportional bar
+      const tot = Math.max(1, SKILLS.length);
+      document.getElementById("tier-seg-bar").innerHTML = ["keep","stash","project","delete"].map(t => {
+        const w = (counts[t] / tot) * 100;
+        return w > 0 ? `<div class="seg-piece" onclick="jumpTier('${t}')" style="width:${w.toFixed(2)}%;background:${TIER_INFO[t].color};" title="${TIER_INFO[t].label}: ${counts[t]} 个"></div>` : "";
+      }).join("");
+
+      const reenCount = DISABLED_ENTRIES.filter(e => e.exists && REENABLE_STATE[e.id]).length;
+      const totalChanges = modCount + reenCount;
+      // Update change badges
+      const cb = document.getElementById("nav-changes-badge");
+      cb.textContent = totalChanges;
+      cb.style.display = totalChanges > 0 ? "" : "none";
+      document.getElementById("top-cta-text").textContent = totalChanges > 0 ? `生成 AI 指令（含 ${totalChanges} 项操作）` : "生成 AI 执行指令";
+
+      // Update filter pills
+      const pillLabels = {
+        all: `全部 (${SKILLS.length})`,
+        keep: `全局常驻 (${counts.keep})`,
+        stash: `暂存停用 (${counts.stash})`,
+        project: `移入单项目 (${counts.project})`,
+        delete: `卸载清理 (${counts.delete})`,
+        used: `历史用过 (${SKILLS.filter(s => s.use > 0).length})`,
+        hidden_off: `被隐藏关闭 (${SKILLS.filter(s => s.hiddenReasons.length > 0).length})`,
+        modified: `我手动改过的 (${modCount})`
+      };
+      document.querySelectorAll("#triage-pills .pill").forEach(btn => {
+        const f = btn.dataset.f;
+        btn.textContent = pillLabels[f] || f;
+        btn.setAttribute("data-active", String(f === listFilter));
+      });
+
+      renderSkillList();
+      if (currentStage === 4) renderStage4();
+    }
+
+    function escapeHtml(str) {
+      return String(str == null ? "" : str)
+        .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+    }
+    function escapeAttr(str) { return escapeHtml(str).replace(/\\/g, "\\\\").replace(/'/g, "\\'"); }
+
+    loadSavedState();
+    renderStaticStage1();
+    renderStage2();
+    updateAllUI();
+  </script>
+</body>
+</html>
