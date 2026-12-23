@@ -64,10 +64,11 @@ python "<skill-dir>/scripts/render_report.py" --input "<temp-dir>/audit_enriched
 ```
 
 The output is a single zero-CDN, offline-ready HTML file with:
-- Sticky left cockpit rail with live SVG context telemetry gauge and 4-stage stepper
-- Stage 1: 3-step guide, 4-tier plain-language explainer, KPIs, clickable bloat & conflict cards
-- Stage 2: Hidden disabled configs & path diagnostics with interactive auto-fix switches
-- Stage 3: Full searchable/filterable decision workbench with 4-way segmented toggles, inline project path inputs, batch actions, and `localStorage` persistence
+- Sticky left cockpit rail with dual-mode **0–100 Health Score gauge** (defaults to current reality, toggles smoothly to projected score with transparent 4-factor breakdown) and 4-stage stepper
+- Persistent sticky bottom **Action Dock** so "Next Step / Previous Step" and live score/token delta stay reachable at any scroll depth
+- Stage 1: Diagnosis Hero banner (current vs projected score), KPIs, clickable bloat & conflict cards, and 4-tier plain-language distribution
+- Stage 2: Hidden disabled configs & path diagnostics with selective per-skill re-enable and interactive auto-fix switches
+- Stage 3: Sticky filter toolbar + explicit row checkboxes with a **contextual bulk action bar** (only appears when items are selected, with toast Undo & bulk-delete guard), 4-way segmented toggles, inline project path inputs, and `localStorage` persistence
 - Stage 4: Live recorded operation ledger (per-item undo) + one-click **Copy Natural-Language Prompt for AI** (zero terminal commands for the user)
 
 ### Step 4. Deliver Concise Summary

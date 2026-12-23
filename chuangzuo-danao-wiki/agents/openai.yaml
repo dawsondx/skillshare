@@ -1,0 +1,4 @@
+interface:
+  display_name: "AIHOT 深度选题与创作大脑"
+  short_description: "实时接入 aihot.news/agent 挖掘高质量客观 AI 选题，并按实测短段文风成稿"
+  default_prompt: "读取 AIHOT 今日热点榜与日报，按信息密度与工具选型价值筛出 TOP3 深度选题并给出客观拆解提纲。"

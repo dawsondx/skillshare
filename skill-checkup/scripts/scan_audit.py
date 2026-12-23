@@ -344,8 +344,11 @@ def mine_real_usage(home: Path, skills: list):
                     for line in f:
                         if "SKILL.md" not in line and "skill.md" not in line:
                             continue
-                        if '"read_file"' in line or '"view_file"' in line or '"Path"' in line:
-                            for m in SKILL_MD_RE.finditer(line):
+                        if len(line) > 30000:
+                            continue
+                        if '"read_file"' in line or '"view_file"' in line or '"Path"' in line or "<SKILL>" in line:
+                            norm = re.sub(r"\\+", "/", line)
+                            for m in SKILL_MD_RE.finditer(norm):
                                 record(m.group(1), "ag", dstr, seen)
             except OSError:
                 pass
